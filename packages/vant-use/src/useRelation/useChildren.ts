@@ -51,6 +51,16 @@ const findVNodeIndex = (vnodes: VNode[], vnode: VNode) => {
   return index;
 };
 
+// A child may link during the parent's patch, when the siblings after it are
+// not patched yet and still hold the vnodes of the previous tree. Such vnodes
+// are not in `vnodes`, but they always come after the current patch position,
+// so they should be treated as the last index. Returning -1 would sort them to
+// the front of the children list and break the original order.
+const getSortIndex = (vnodes: VNode[], vnode: VNode) => {
+  const index = findVNodeIndex(vnodes, vnode);
+  return index === -1 ? vnodes.length : index;
+};
+
 // sort children instances by vnodes order
 export function sortChildren(
   parent: ComponentInternalInstance,
@@ -60,7 +70,7 @@ export function sortChildren(
   const vnodes = flattenVNodes(parent.subTree.children);
 
   internalChildren.sort(
-    (a, b) => findVNodeIndex(vnodes, a.vnode) - findVNodeIndex(vnodes, b.vnode),
+    (a, b) => getSortIndex(vnodes, a.vnode) - getSortIndex(vnodes, b.vnode),
   );
 
   const orderedPublicChildren = internalChildren.map((item) => item.proxy!);
