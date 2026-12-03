@@ -189,3 +189,46 @@ test('getValidationStatus method should the status of all fields', async () => {
     B: 'unvalidated',
   });
 });
+
+test('validate method - validate first error should follow field order after dynamic insert', async () => {
+  const formRef = ref<FormInstance>();
+  const rules = [{ required: true, message: 'required' }];
+  const list = ref<{ name: string }[]>([]);
+
+  const wrapper = mount({
+    render() {
+      return (
+        <Form ref={formRef} validateFirst>
+          <Field name="name" rules={rules} modelValue="" />
+          <button
+            type="button"
+            onClick={() => {
+              list.value.push({ name: '' });
+            }}
+          >
+            add
+          </button>
+          {list.value.map((item, index) => (
+            <Field
+              key={index}
+              name={`row${index}`}
+              rules={rules}
+              modelValue={item.name}
+            />
+          ))}
+          <Field name="type" rules={rules} modelValue="" />
+        </Form>
+      );
+    },
+  });
+
+  await wrapper.find('button').trigger('click');
+  await later();
+
+  const errors = await formRef.value!.validate().then(
+    () => [],
+    (err: any[]) => err,
+  );
+
+  expect(errors.map((error: any) => error.name)).toEqual(['name']);
+});
