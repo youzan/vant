@@ -30,7 +30,7 @@ describe('watermark', () => {
 
       onload: () => void = () => {};
 
-      // just mock to trigge onload
+      // just mock to trigger onload
       _src = '';
 
       get src() {
