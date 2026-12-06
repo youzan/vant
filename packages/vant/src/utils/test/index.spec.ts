@@ -1,7 +1,7 @@
 import { get, noop, isDef, isMobile, isNumeric } from '../basic';
 import { deepClone } from '../deep-clone';
 import { deepAssign } from '../deep-assign';
-import { getContainingBlock } from '../dom';
+import { getContainingBlock, setRootScrollTop } from '../dom';
 import { addUnit, unitToPx, camelize, formatNumber } from '../format';
 import { trigger } from '../../../test';
 
@@ -148,4 +148,40 @@ test('getContainingBlock', () => {
   expect(getContainingBlock(child)).toEqual(root);
 
   spy.mockRestore();
+});
+
+test('setRootScrollTop should clamp negative value to zero', () => {
+  const applied: number[] = [];
+  const scrollTo = rs.spyOn(window, 'scrollTo').mockImplementation((_x, y) => {
+    applied.push(y as number);
+  });
+
+  // jsdom does not perform layout, so the assigned value has to be captured
+  // on the setter to tell a negative scroll top from a zero one
+  Object.defineProperty(window, 'scrollTop', {
+    configurable: true,
+    set: (value: number) => applied.push(value),
+  });
+
+  Object.defineProperty(document.body, 'scrollTop', {
+    configurable: true,
+    set: (value: number) => applied.push(value),
+  });
+
+  try {
+    setRootScrollTop(-24);
+
+    expect(applied.length).toBeGreaterThan(0);
+    expect(applied.every((value) => value === 0)).toBeTruthy();
+
+    applied.length = 0;
+    setRootScrollTop(120);
+
+    expect(applied.length).toBeGreaterThan(0);
+    expect(applied.every((value) => value === 120)).toBeTruthy();
+  } finally {
+    delete (window as Window & { scrollTop?: number }).scrollTop;
+    delete (document.body as HTMLElement & { scrollTop?: number }).scrollTop;
+    scrollTo.mockRestore();
+  }
 });
