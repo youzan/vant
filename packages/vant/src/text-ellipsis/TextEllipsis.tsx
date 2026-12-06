@@ -110,7 +110,7 @@ export default defineComponent({
 
           container.innerHTML += actionHTML;
 
-          // The height after interception still does not match the rquired height
+          // The height after interception still does not match the required height
           if (container.offsetHeight > maxHeight) {
             if (position === 'end') {
               return tail(left, middle);
