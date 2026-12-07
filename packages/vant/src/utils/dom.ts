@@ -29,8 +29,12 @@ export function getRootScrollTop(): number {
 }
 
 export function setRootScrollTop(value: number) {
-  setScrollTop(window, value);
-  setScrollTop(document.body, value);
+  // a scroll top below zero is not a valid page position, browsers clamp it on
+  // their own, but iOS 27 keeps the negative value on the root element after
+  // the rubber band bounce and then offsets every hit test by that amount
+  const scrollTop = Math.max(value, 0);
+  setScrollTop(window, scrollTop);
+  setScrollTop(document.body, scrollTop);
 }
 
 // get distance from element top to page top or scroller top
