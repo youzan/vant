@@ -113,13 +113,27 @@ export function mapInputType(
   return { type, inputmode };
 }
 
-// get correct length of emoji
+// Count emoji by grapheme cluster, so that sequences joined by zero
+// width joiner (e.g. family emoji) are treated as a single character.
 // https://github.com/vant-ui/vant/issues/10032
+// https://github.com/vant-ui/vant/issues/13370
+const segmenter =
+  typeof Intl.Segmenter === 'function'
+    ? new Intl.Segmenter(undefined, { granularity: 'grapheme' })
+    : null;
+
+export function splitString(str: string) {
+  if (segmenter) {
+    return Array.from(segmenter.segment(str), (item) => item.segment);
+  }
+  return [...str];
+}
+
 export function getStringLength(str: string) {
-  return [...str].length;
+  return splitString(str).length;
 }
 
 // cut string with emoji
 export function cutString(str: string, maxlength: number) {
-  return [...str].slice(0, maxlength).join('');
+  return splitString(str).slice(0, maxlength).join('');
 }

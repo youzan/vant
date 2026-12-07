@@ -609,6 +609,36 @@ test('should limit maxlength with emoji correctly', async () => {
   expect(input.element.value).toEqual('😀😀😀');
 });
 
+test('should keep ZWJ emoji sequence when limiting maxlength', async () => {
+  const wrapper = mount(Field, {
+    props: {
+      maxlength: 1,
+      modelValue: '',
+    },
+  });
+
+  const input = wrapper.find('input');
+  await input.trigger('focus');
+
+  input.element.value = '👩‍👩‍👧‍👦';
+  input.element.selectionEnd = 11;
+  input.trigger('input');
+
+  expect(input.element.value).toEqual('👩‍👩‍👧‍👦');
+});
+
+test('should render word limit with ZWJ emoji correctly', () => {
+  const wrapper = mount(Field, {
+    props: {
+      modelValue: '👩‍👩‍👧‍👦',
+      maxlength: 3,
+      showWordLimit: true,
+    },
+  });
+
+  expect(wrapper.find('.van-field__word-num').text()).toEqual('1');
+});
+
 test('should render word limit with emoji correctly', () => {
   const wrapper = mount(Field, {
     props: {
