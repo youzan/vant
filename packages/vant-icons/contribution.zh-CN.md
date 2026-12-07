@@ -33,8 +33,8 @@ Vant 图标库托管在 [iconfont.cn](https://iconfont.cn) 上，同时仓库中
 
 在 iconfont 中更新图标库代码，将新代码下载到本地，并更新以下文件：
 
-- `src/index.less`: 更新字体文件的 CDN 链接。
-- `src/encode-woff2.less`: 更新字体文件的 base64 URL 和 CDN 链接。
+- `src/index.less`: 图标样式入口，默认复用 `encode-woff2.less` 中的内置字体。
+- `src/encode-woff2.less`: 更新字体文件的 WOFF2/WOFF base64 URL，避免依赖外部 CDN。
 
 如果有新增图标，还需要更新以下文件：
 
