@@ -32,6 +32,7 @@ import {
 } from '../utils';
 import {
   cutString,
+  splitString,
   runSyncRule,
   endComposing,
   mapInputType,
@@ -310,9 +311,9 @@ export default defineComponent({
         // make it consistent with the native input maxlength behavior.
         let selectionEnd = inputRef.value?.selectionEnd;
         if (state.focused && selectionEnd) {
-          const valueArr = [...value];
+          const valueArr = splitString(value);
           const exceededLength = valueArr.length - +maxlength;
-          selectionEnd = getStringLength(value.slice(0, selectionEnd));
+          selectionEnd = splitString(value.slice(0, selectionEnd)).length;
           valueArr.splice(selectionEnd - exceededLength, exceededLength);
           return valueArr.join('');
         }
