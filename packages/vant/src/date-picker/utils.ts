@@ -61,7 +61,13 @@ export const genOptions = <T extends string>(
 
 export const formatValueRange = (values: string[], columns: PickerOption[][]) =>
   values.map((value, index) => {
+    // The model value may contain more values than the current columns,
+    // for example when `modelValue` is a full date but `columnsType` is `['year']`.
+    // https://github.com/vant-ui/vant/issues/13609
     const column = columns[index];
+    if (!column) {
+      return value;
+    }
     if (column.length) {
       const minValue = +column[0].value!;
       const maxValue = +column[column.length - 1].value!;

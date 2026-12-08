@@ -206,6 +206,22 @@ test('should update value correctly when dynamically change min-date', async () 
   ).toEqual(['2020', '12', '20']);
 });
 
+test('should not throw when modelValue has more values than columns', async () => {
+  const wrapper = mount(DatePicker, {
+    props: {
+      modelValue: ['2021', '01', '01'],
+      columnsType: ['year'],
+      minDate: new Date(2020, 0, 1),
+      maxDate: new Date(2025, 5, 1),
+    },
+  });
+
+  await later();
+  const selectedItems = wrapper.findAll('.van-picker-column__item--selected');
+  expect(selectedItems.length).toEqual(1);
+  expect(selectedItems[0].text()).toEqual('2021');
+});
+
 test('should be displayed correctly when modelValue updated by external sources', async () => {
   const wrapper = mount(DatePicker, {
     props: {
