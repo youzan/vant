@@ -40,12 +40,7 @@ export function useLockScroll(
       el !== rootRef.value &&
       el.parentElement
     ) {
-      const parent = getScrollParent(el.parentElement, rootRef.value) as
-        HTMLElement | null | undefined;
-      if (!parent) {
-        return;
-      }
-      el = parent;
+      el = getScrollParent(el.parentElement, rootRef.value) as HTMLElement;
     }
 
     const { scrollHeight, offsetHeight, scrollTop } = el;

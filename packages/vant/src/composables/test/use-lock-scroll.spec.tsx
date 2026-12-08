@@ -115,3 +115,82 @@ test('should not throw when touchmove fires after all popups are unmounted', asy
 
   expect(document.body.classList.contains(BODY_LOCK_CLASS)).toBe(false);
 });
+
+test('should walk up to the root when the nearest scroll parent has no vertical overflow', async () => {
+  const rootRef = ref<HTMLElement>();
+
+  const wrapper = mount(
+    defineComponent({
+      setup() {
+        useLockScroll(rootRef, () => true);
+        return () => (
+          <div ref={rootRef}>
+            <div id="scroller" style="overflow-y: auto">
+              <span id="inner" />
+            </div>
+          </div>
+        );
+      },
+    }),
+    { attachTo: document.body },
+  );
+
+  await nextTick();
+  document.dispatchEvent(touchEvent('touchstart', 10, 10));
+
+  const event = touchEvent('touchmove', 10, 120);
+  wrapper.find('#inner').element.dispatchEvent(event);
+  await nextTick();
+
+  // the nearest scroll parent has no scrollable content in jsdom, so the
+  // handler walks up to the root; the root is already at the top and the
+  // touch goes down, so the default scroll is prevented
+  expect(event.defaultPrevented).toBe(true);
+
+  wrapper.unmount();
+});
+
+test('should not lock twice when the popup opens while its keep-alive page is inactive', async () => {
+  const show = ref(false);
+  const pageAlive = ref(true);
+
+  const CachedPage = defineComponent({
+    setup() {
+      return () => <Popup show={show.value} lockScroll />;
+    },
+  });
+
+  const wrapper = mount(
+    defineComponent({
+      setup() {
+        return () => (
+          <div>
+            <KeepAlive>{pageAlive.value ? h(CachedPage) : h('div')}</KeepAlive>
+          </div>
+        );
+      },
+    }),
+    { attachTo: document.body },
+  );
+
+  await nextTick();
+  expect(document.body.classList.contains(BODY_LOCK_CLASS)).toBe(false);
+
+  pageAlive.value = false;
+  await nextTick();
+
+  // open the popup while the page is cached, then activate the page again:
+  // the mounted and activated hooks both call lock on the same instance
+  show.value = true;
+  await nextTick();
+  expect(document.body.classList.contains(BODY_LOCK_CLASS)).toBe(true);
+
+  pageAlive.value = true;
+  await nextTick();
+
+  wrapper.unmount();
+  await nextTick();
+
+  // a second increment would leave the body locked after the popup is gone
+  expect(document.body.classList.contains(BODY_LOCK_CLASS)).toBe(false);
+});
