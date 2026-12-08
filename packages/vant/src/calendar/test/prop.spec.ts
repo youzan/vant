@@ -1,4 +1,4 @@
-import { Calendar } from '..';
+import { Calendar, type CalendarDayItem } from '..';
 import { mount, later } from '../../../test';
 import { minDate, maxDate } from './utils';
 
@@ -28,6 +28,40 @@ test('should limit max range when using max-range prop and type is range', async
     new Date(2010, 0, 15),
   ]);
   expect(wrapper.emitted('confirm')).toBeFalsy();
+});
+
+test('should limit max range when a disabled date shortens the selected range', async () => {
+  const onOverRange = rs.fn();
+  const wrapper = mount(Calendar, {
+    props: {
+      type: 'range',
+      minDate,
+      maxDate,
+      maxRange: 3,
+      onOverRange,
+      poppable: false,
+      lazyRender: false,
+      showRangePrompt: false,
+      formatter: (day: CalendarDayItem) => {
+        if (day.date!.getDate() === 18) {
+          day.type = 'disabled';
+        }
+        return day;
+      },
+    },
+  });
+
+  await later();
+
+  const days = wrapper.findAll('.van-calendar__day');
+  days[12].trigger('click');
+  days[19].trigger('click');
+
+  expect(wrapper.emitted<[Date]>('select')![1][0]).toEqual([
+    new Date(2010, 0, 13),
+    new Date(2010, 0, 15),
+  ]);
+  expect(onOverRange).toHaveBeenCalledTimes(1);
 });
 
 test('should limit max range when using max-range prop and type is multiple', async () => {

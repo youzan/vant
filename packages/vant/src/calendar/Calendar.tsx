@@ -409,7 +409,8 @@ export default defineComponent({
         emit('select', cloneDates(date));
       };
 
-      if (complete && props.type === 'range') {
+      // a range shortened by a disabled date is not complete, but still needs the check
+      if (props.type === 'range' && (date as Date[]).length === 2) {
         const valid = checkRange(date as [Date, Date]);
 
         if (!valid) {
