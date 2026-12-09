@@ -1,5 +1,11 @@
 import { computed, defineComponent, type CSSProperties } from 'vue';
-import { isDef, truthProp, numericProp, createNamespace } from '../utils';
+import {
+  isDef,
+  truthProp,
+  numericProp,
+  createNamespace,
+  type Numeric,
+} from '../utils';
 import { Badge } from '../badge';
 
 const [name, bem] = createNamespace('tab');
@@ -14,6 +20,7 @@ export const TabTitle = defineComponent({
     color: String,
     title: String,
     badge: numericProp,
+    badgeOffset: String,
     shrink: Boolean,
     isActive: Boolean,
     disabled: Boolean,
@@ -53,6 +60,15 @@ export const TabTitle = defineComponent({
       return style;
     });
 
+    const badgeOffsetArray = computed(() => {
+      const { badgeOffset } = props;
+      if (!badgeOffset) {
+        return;
+      }
+      const [x, y] = badgeOffset.split(',');
+      return [x, y] as [Numeric, Numeric];
+    });
+
     const renderText = () => {
       const Text = (
         <span class={bem('text', { ellipsis: !props.scrollable })}>
@@ -65,6 +81,7 @@ export const TabTitle = defineComponent({
           <Badge
             dot={props.dot}
             content={props.badge}
+            offset={badgeOffsetArray.value}
             showZero={props.showZeroBadge}
           >
             {Text}
