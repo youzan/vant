@@ -181,6 +181,25 @@ test('should render badge prop correctly', async () => {
   expect(wrapper.find('.van-tab').html()).toMatchSnapshot();
 });
 
+test('should pass badge-offset prop to the badge', async () => {
+  const wrapper = mount({
+    render() {
+      return (
+        <Tabs>
+          <Tab badge="10" badgeOffset={[2, 4]}>
+            Text
+          </Tab>
+        </Tabs>
+      );
+    },
+  });
+
+  await later();
+  const badge = wrapper.find('.van-badge');
+  expect(badge.style.top).toEqual('4px');
+  expect(badge.style.right).toEqual('-2px');
+});
+
 test('should change title style when using title-style prop', async () => {
   const wrapper = mount({
     render() {

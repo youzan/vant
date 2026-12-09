@@ -16,12 +16,14 @@ import { normalizeClass, normalizeStyle, stringifyStyle } from '@vue/shared';
 // Utils
 import {
   pick,
+  addUnit,
   extend,
   truthProp,
   unknownProp,
   numericProp,
   createNamespace,
   ComponentInstance,
+  type Numeric,
 } from '../utils';
 import { TABS_KEY } from '../tabs/Tabs';
 
@@ -42,6 +44,7 @@ export const tabProps = extend({}, routeProps, {
   dot: Boolean,
   name: numericProp,
   badge: numericProp,
+  badgeOffset: Array as unknown as PropType<[Numeric, Numeric]>,
   title: String,
   disabled: Boolean,
   titleClass: unknownProp,
@@ -94,13 +97,19 @@ export default defineComponent({
     // see: https://github.com/vant-ui/vant/issues/11763
     const parsedClass = ref('');
     const parsedStyle = ref<string | undefined>('');
+    const parsedBadgeOffset = ref<string>();
     watchEffect(() => {
-      const { titleClass, titleStyle } = props;
+      const { titleClass, titleStyle, badgeOffset } = props;
       parsedClass.value = titleClass ? normalizeClass(titleClass) : '';
       parsedStyle.value =
         titleStyle && typeof titleStyle !== 'string'
           ? stringifyStyle(normalizeStyle(titleStyle))
           : titleStyle;
+      // Tabs renders its children through a slot, so an inline array prop would
+      // be recreated on every render and cause the tabs to update recursively.
+      parsedBadgeOffset.value = badgeOffset
+        ? badgeOffset.map((value) => addUnit(value)).join(',')
+        : undefined;
     });
 
     const renderTitle = (
@@ -117,6 +126,7 @@ export default defineComponent({
         ref={parent.setTitleRefs(index.value)}
         style={parsedStyle.value}
         class={parsedClass.value}
+        badgeOffset={parsedBadgeOffset.value}
         isActive={active.value}
         controls={id}
         scrollable={parent.scrollable.value}
