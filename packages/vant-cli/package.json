@@ -36,7 +36,7 @@
     "@rsbuild/core": "^2.3.8",
     "@rsbuild/plugin-babel": "^2.1.0",
     "@rsbuild/plugin-less": "^2.0.1",
-    "@rsbuild/plugin-sass": "^2.0.1",
+    "@rsbuild/plugin-sass": "^2.1.0",
     "@rsbuild/plugin-vue": "^2.0.1",
     "@rsbuild/plugin-vue-jsx": "^2.0.1",
     "@vant/touch-emulator": "workspace:^",
