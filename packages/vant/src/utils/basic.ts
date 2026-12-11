@@ -35,7 +35,7 @@ export function isMobile(value: string): boolean {
 }
 
 export const isNumeric = (val: Numeric): val is string =>
-  typeof val === 'number' || /^\d+(\.\d+)?$/.test(val);
+  typeof val === 'number' || /^-?\d+(\.\d+)?$/.test(val);
 
 export const isIOS = (): boolean =>
   inBrowser

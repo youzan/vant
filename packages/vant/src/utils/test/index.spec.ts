@@ -68,6 +68,8 @@ test('isNumeric', () => {
   expect(isNumeric(1)).toBeTruthy();
   expect(isNumeric('1')).toBeTruthy();
   expect(isNumeric('1.2')).toBeTruthy();
+  expect(isNumeric('-1')).toBeTruthy();
+  expect(isNumeric('-1.2')).toBeTruthy();
   expect(isNumeric('1..2')).toBeFalsy();
   expect(isNumeric('abc')).toBeFalsy();
   expect(isNumeric('1b2')).toBeFalsy();
@@ -99,6 +101,7 @@ test('formatNumber', () => {
 test('addUnit', () => {
   expect(addUnit(0)).toEqual('0px');
   expect(addUnit(10)).toEqual('10px');
+  expect(addUnit('-10')).toEqual('-10px');
   expect(addUnit('1%')).toEqual('1%');
   expect(addUnit('1px')).toEqual('1px');
   expect(addUnit('1vw')).toEqual('1vw');
