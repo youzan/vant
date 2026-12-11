@@ -72,7 +72,7 @@ export default defineComponent({
     };
 
     const getOffsetWithMinusString = (val: string) =>
-      val.startsWith('-') ? val.replace('-', '') : `-${val}`;
+      addUnit(val.startsWith('-') ? val.replace('-', '') : `-${val}`);
 
     const style = computed(() => {
       const style: CSSProperties = {
