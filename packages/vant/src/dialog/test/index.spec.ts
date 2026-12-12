@@ -1,5 +1,5 @@
 import Dialog from '../Dialog';
-import { mount } from '../../../test';
+import { mount, later } from '../../../test';
 
 test('should allow to intercept closing action with before-close prop', async () => {
   const wrapper = mount(Dialog, {
@@ -17,6 +17,26 @@ test('should allow to intercept closing action with before-close prop', async ()
   const cancel = wrapper.find('.van-dialog__cancel');
   cancel.trigger('click');
   expect(wrapper.emitted('update:show')).toBeTruthy();
+});
+
+test('should allow another confirmation after beforeClose rejects', async () => {
+  const beforeClose = rs
+    .fn()
+    .mockRejectedValueOnce(new Error())
+    .mockResolvedValueOnce(true);
+  const wrapper = mount(Dialog, {
+    props: { show: true, beforeClose },
+  });
+  const confirm = wrapper.find('.van-dialog__confirm');
+
+  await confirm.trigger('click');
+  await later();
+  expect(wrapper.emitted('update:show')).toBeFalsy();
+  expect(confirm.classes()).not.toContain('van-button--loading');
+
+  await confirm.trigger('click');
+  await later();
+  expect(wrapper.emitted('update:show')).toEqual([[false]]);
 });
 
 test('should change confirm button color when using confirm-button-color prop', () => {

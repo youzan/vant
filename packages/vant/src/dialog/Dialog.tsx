@@ -106,15 +106,17 @@ export default defineComponent({
 
       if (props.beforeClose) {
         loading[action] = true;
+        const resetLoading = () => {
+          loading[action] = false;
+        };
         callInterceptor(props.beforeClose, {
           args: [action],
           done() {
             close(action);
-            loading[action] = false;
+            resetLoading();
           },
-          canceled() {
-            loading[action] = false;
-          },
+          canceled: resetLoading,
+          error: resetLoading,
         });
       } else {
         close(action);
