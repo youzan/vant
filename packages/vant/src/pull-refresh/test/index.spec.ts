@@ -85,6 +85,40 @@ test('should not emit update:modelValue event after pulling a short distance', (
   expect(wrapper.emitted('update:modelValue')).toBeFalsy();
 });
 
+test('should reset when dragging back past the starting point', async () => {
+  const wrapper = mount(PullRefresh);
+  const track = wrapper.find('.van-pull-refresh__track');
+
+  trigger(track, 'touchstart', 0, 100);
+  trigger(track, 'touchmove', 0, 160);
+  await trigger(track, 'touchmove', 0, 90);
+  await trigger(track, 'touchend', 0, 90);
+
+  expect(wrapper.emitted('refresh')).toBeFalsy();
+  expect(wrapper.emitted('update:modelValue')).toBeFalsy();
+  expect(wrapper.emitted('change')?.at(-1)).toEqual([
+    { status: 'normal', distance: 0 },
+  ]);
+});
+
+test('should not refresh on touchcancel', async () => {
+  const wrapper = mount(PullRefresh);
+  const track = wrapper.find('.van-pull-refresh__track');
+
+  trigger(track, 'touchstart', 0, 0);
+  trigger(track, 'touchmove', 0, 100);
+  await trigger(track, 'touchcancel', 0, 100);
+
+  expect(wrapper.emitted('refresh')).toBeFalsy();
+  expect(wrapper.emitted('update:modelValue')).toBeFalsy();
+  expect(wrapper.emitted('change')?.at(-1)).toEqual([
+    { status: 'normal', distance: 0 },
+  ]);
+
+  await triggerDrag(track, 0, 100);
+  expect(wrapper.emitted('refresh')).toHaveLength(1);
+});
+
 test('should not trigger pull refresh when not in page top', async () => {
   const wrapper = mount(PullRefresh);
   const track = wrapper.find('.van-pull-refresh__track');

@@ -29,11 +29,7 @@ const DEFAULT_HEAD_HEIGHT = 50;
 const TEXT_STATUS = ['pulling', 'loosing', 'success'];
 
 type PullRefreshStatus =
-  | 'normal'
-  | 'loading'
-  | 'loosing'
-  | 'pulling'
-  | 'success';
+  'normal' | 'loading' | 'loosing' | 'pulling' | 'success';
 
 export const pullRefreshProps = {
   disabled: Boolean,
@@ -186,15 +182,17 @@ export default defineComponent({
         if (reachTop && deltaY.value >= 0 && touch.isVertical()) {
           preventDefault(event);
           setStatus(ease(deltaY.value));
+        } else if (state.distance) {
+          setStatus(0);
         }
       }
     };
 
-    const onTouchEnd = () => {
-      if (reachTop && touch.deltaY.value && isTouchable()) {
+    const onTouchEnd = (event: TouchEvent) => {
+      if (reachTop && state.distance && isTouchable()) {
         state.duration = +props.animationDuration;
 
-        if (state.status === 'loosing') {
+        if (state.status === 'loosing' && event.type === 'touchend') {
           setStatus(+props.headHeight, true);
           emit('update:modelValue', true);
 
