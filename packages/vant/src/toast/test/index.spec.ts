@@ -102,3 +102,18 @@ test('should render message slot correctly', async () => {
   await later();
   expect(wrapper.html()).toMatchSnapshot();
 });
+
+test('should release the click lock when the last visible toast is unmounted', () => {
+  const props = { show: true, forbidClick: true };
+  const first = mount(Toast, { props });
+  const second = mount(Toast, { props });
+  const unlocked = mount(Toast, { props: { show: true } });
+  const { classList } = document.body;
+
+  unlocked.unmount();
+  first.unmount();
+  expect(classList.contains('van-toast--unclickable')).toBeTruthy();
+
+  second.unmount();
+  expect(classList.contains('van-toast--unclickable')).toBeFalsy();
+});
