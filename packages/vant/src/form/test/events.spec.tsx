@@ -40,6 +40,44 @@ test('should emit failed event when validating failed', async () => {
   });
 });
 
+test('should emit failed when an async validator rejects and allow retry', async () => {
+  const onSubmit = rs.fn();
+  const onFailed = rs.fn();
+  const onEnd = rs.fn();
+  const validator = rs
+    .fn(() => Promise.resolve(true))
+    .mockRejectedValueOnce(new Error('Network error'));
+  const message = 'Unable to verify username';
+  const wrapper = mount({
+    render() {
+      return (
+        <Form onSubmit={onSubmit} onFailed={onFailed}>
+          <Field
+            name="username"
+            modelValue="foo"
+            rules={[{ validator, message }]}
+            onEndValidate={onEnd}
+          />
+        </Form>
+      );
+    },
+  });
+
+  await submitForm(wrapper);
+
+  expect(onSubmit).not.toHaveBeenCalled();
+  expect(onEnd).toHaveBeenCalledWith({ status: 'failed', message });
+  expect(onFailed).toHaveBeenCalledWith({
+    errors: [{ name: 'username', message }],
+    values: { username: 'foo' },
+  });
+
+  await submitForm(wrapper);
+
+  expect(onFailed).toHaveBeenCalledTimes(1);
+  expect(onSubmit).toHaveBeenCalledWith({ username: 'foo' });
+});
+
 test('should emit failed event correctly when rule message is empty', async () => {
   const onFailed = rs.fn();
   const wrapper = mount({

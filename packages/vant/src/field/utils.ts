@@ -38,7 +38,7 @@ export function runRuleValidator(value: unknown, rule: FieldRule) {
     const returnVal = rule.validator!(value, rule);
 
     if (isPromise(returnVal)) {
-      returnVal.then(resolve);
+      returnVal.then(resolve, () => resolve(false));
       return;
     }
 
