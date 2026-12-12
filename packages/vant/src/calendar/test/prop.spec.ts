@@ -154,6 +154,41 @@ test('min-date before current time', () => {
   );
 });
 
+test('should keep the range start when the same date bounds are passed again', async () => {
+  const wrapper = mount(Calendar, {
+    props: {
+      type: 'range',
+      minDate,
+      maxDate,
+      poppable: false,
+      lazyRender: false,
+    },
+  });
+
+  const days = wrapper.findAll('.van-calendar__day');
+  await days[12].trigger('click');
+  await wrapper.setProps({
+    minDate: new Date(2010, 0, 10, 12),
+    maxDate: new Date(maxDate),
+  });
+
+  const confirm = wrapper.find('.van-calendar__confirm');
+  expect(confirm.classes()).toContain('van-button--disabled');
+  await days[18].trigger('click');
+  await confirm.trigger('click');
+  expect(wrapper.emitted<[Date[]]>('confirm')![0][0]).toEqual([
+    new Date(2010, 0, 13),
+    new Date(2010, 0, 19),
+  ]);
+
+  await wrapper.setProps({ maxDate: new Date(2010, 0, 17) });
+  await confirm.trigger('click');
+  expect(wrapper.emitted<[Date[]]>('confirm')![1][0]).toEqual([
+    new Date(2010, 0, 13),
+    new Date(2010, 0, 17),
+  ]);
+});
+
 test('lazy-render prop', () => {
   const wrapper = mount(Calendar, {
     props: {
