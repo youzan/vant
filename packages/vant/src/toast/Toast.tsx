@@ -149,7 +149,11 @@ export default defineComponent({
     );
 
     onMounted(toggleClickable);
-    onUnmounted(toggleClickable);
+    onUnmounted(() => {
+      if (clickable) {
+        lockClick(false);
+      }
+    });
 
     return () => (
       <Popup
