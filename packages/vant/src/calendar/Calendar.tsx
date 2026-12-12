@@ -629,7 +629,12 @@ export default defineComponent({
 
     watch(() => props.show, init);
     watch(
-      () => [props.type, props.minDate, props.maxDate, props.switchMode],
+      [
+        () => props.type,
+        () => props.minDate?.toDateString(),
+        () => props.maxDate?.toDateString(),
+        () => props.switchMode,
+      ],
       () => reset(getInitialDate(currentDate.value)),
     );
     watch(
