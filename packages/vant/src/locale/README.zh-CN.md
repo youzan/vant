@@ -52,6 +52,7 @@ Locale.add(messages);
 | 英语                 | en-US        | -         |
 | 世界语               | eo-EO        | `v4.0.9`  |
 | 西班牙语             | es-ES        | -         |
+| 巴斯克语             | eu-ES        | -         |
 | 波斯语               | fa-IR        | `v3.5.0`  |
 | 法语                 | fr-FR        | -         |
 | 希伯来语             | he-IL        | `v3.5.0`  |
