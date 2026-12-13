@@ -51,6 +51,7 @@ Current supported languages:
 | English                  | en-US        | -         |
 | Esperanto                | eo-EO        | `v4.0.9`  |
 | Spanish (Spain)          | es-ES        | -         |
+| Basque                   | eu-ES        | -         |
 | Farsi                    | fa-IR        | `v3.5.0`  |
 | French                   | fr-FR        | -         |
 | Hebrew                   | he-IL        | `v3.5.0`  |
