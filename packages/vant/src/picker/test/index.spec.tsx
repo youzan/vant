@@ -538,8 +538,32 @@ test('should not select the tapped option when tapping to stop momentum scrollin
 
   await wrapper.findAll('.van-picker-column__item')[5].trigger('click');
   expect(wrapper.emitted('clickOption')).toBeFalsy();
+  expect(wrapper.emitted('change')).toBeFalsy();
+});
+
+test('should select the tapped option normally after a tap that stopped momentum scrolling', async () => {
+  const wrapper = mount(Picker, {
+    props: {
+      columns: simpleColumn,
+    },
+  });
+
+  const column = wrapper.find('.van-picker-column');
+  triggerDrag(column, 0, -100);
+  await trigger(column, 'touchstart');
+  await trigger(column, 'touchend');
+  await later();
+
+  await wrapper.findAll('.van-picker-column__item')[5].trigger('click');
+  expect(wrapper.emitted('clickOption')).toBeFalsy();
+
+  await trigger(column, 'touchstart');
+  await trigger(column, 'touchend');
+  await later();
+
+  await wrapper.findAll('.van-picker-column__item')[2].trigger('click');
   expect(
-    wrapper.emitted<[{ selectedValues: string[] }]>('change')?.at(-1)?.[0]
+    wrapper.emitted<[{ selectedValues: string[] }]>('clickOption')?.at(-1)?.[0]
       .selectedValues,
-  ).not.toEqual(['1995']);
+  ).toEqual(['1992']);
 });

@@ -106,8 +106,10 @@ export default defineComponent({
     const isReadonly = () => props.readonly || !props.options.length;
 
     const onClickOption = (index: number) => {
-      if (moving || stoppedByTouch || isReadonly()) {
-        stoppedByTouch = false;
+      const stopped = stoppedByTouch;
+      stoppedByTouch = false;
+
+      if (moving || stopped || isReadonly()) {
         return;
       }
 
