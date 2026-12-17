@@ -51,6 +51,20 @@ test('should emit plus event when clicking the plus button', async () => {
   expect(wrapper.emitted('update:modelValue')![0]).toEqual([3]);
 });
 
+test('should not add float noise when stepping a large decimal value', async () => {
+  const wrapper = mount(Stepper, {
+    props: {
+      modelValue: 2143354.53,
+      step: 0.01,
+      max: 9999999,
+    },
+  });
+  const plus = wrapper.find('.van-stepper__plus');
+  await plus.trigger('click');
+
+  expect(wrapper.emitted('update:modelValue')![0]).toEqual([2143354.54]);
+});
+
 test('should emit overlimit event when clicking disabled buttons', async () => {
   const wrapper = mount(Stepper, {
     props: {

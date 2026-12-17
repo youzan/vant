@@ -147,8 +147,19 @@ export function formatNumber(
   return value.replace(regExp, '');
 }
 
-// add num and avoid float number
+// count decimal places as written, including exponent forms such as 1e-7
+const getDecimalLength = (num: number) => {
+  const [mantissa, exponent = '0'] = String(num).toLowerCase().split('e');
+  return Math.max(0, (mantissa.split('.')[1] || '').length - Number(exponent));
+};
+
+// add num and avoid float number, keeping at most 10 decimal places
 export function addNumber(num1: number, num2: number) {
-  const cardinal = 10 ** 10;
-  return Math.round((num1 + num2) * cardinal) / cardinal;
+  const decimalLength = Math.min(
+    Math.max(getDecimalLength(num1), getDecimalLength(num2)),
+    10,
+  );
+  // rounding the sum to the decimals of its operands stays exact for large
+  // numbers, where (num1 + num2) * 10 ** 10 passes Number.MAX_SAFE_INTEGER
+  return Number((num1 + num2).toFixed(decimalLength));
 }

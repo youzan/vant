@@ -2,7 +2,13 @@ import { get, noop, isDef, isMobile, isNumeric } from '../basic';
 import { deepClone } from '../deep-clone';
 import { deepAssign } from '../deep-assign';
 import { getContainingBlock } from '../dom';
-import { addUnit, unitToPx, camelize, formatNumber } from '../format';
+import {
+  addUnit,
+  unitToPx,
+  camelize,
+  addNumber,
+  formatNumber,
+} from '../format';
 import { trigger } from '../../../test';
 
 test('deepClone', () => {
@@ -94,6 +100,16 @@ test('formatNumber', () => {
   expect(formatNumber('-1.2', true)).toEqual('-1.2');
   expect(formatNumber('-1.2-', true)).toEqual('-1.2');
   expect(formatNumber('123-')).toEqual('123');
+});
+
+test('addNumber', () => {
+  expect(addNumber(0.1, 0.2)).toEqual(0.3);
+  expect(addNumber(1.1, -0.1)).toEqual(1);
+  expect(addNumber(2143354.53, 0.01)).toEqual(2143354.54);
+  expect(addNumber(123456789.12, 0.01)).toEqual(123456789.13);
+  expect(addNumber(300000, 0.03)).toEqual(300000.03);
+  expect(addNumber(1e-7, 2e-7)).toEqual(3e-7);
+  expect(addNumber(0.1, 0.30000000000000004)).toEqual(0.4);
 });
 
 test('addUnit', () => {
