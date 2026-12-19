@@ -36,8 +36,8 @@
   },
   "devDependencies": {
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^24.19.4",
-    "rimraf": "^6.1.4",
+    "@types/node": "^24.19.5",
+    "rimraf": "^6.1.5",
     "typescript": "^5.9.3"
   },
   "publishConfig": {
