@@ -131,6 +131,7 @@ test('should filter options when using filter prop to filter a time range', asyn
   await wrapper.setProps({ modelValue: ['09', '00'] });
   columns = picker.props('columns')!;
   expect(columns[1].length).toEqual(60);
+  expect(picker.props('modelValue')).toEqual(['09', '00']);
 
   await wrapper.setProps({ modelValue: ['18', '00'] });
   columns = picker.props('columns')!;
@@ -268,6 +269,30 @@ test('should emit confirm event correctly after setting smaller max-hour and max
       },
     ],
   ]);
+});
+
+test('should use the incoming time to limit minutes and seconds when modelValue changes', async () => {
+  const wrapper = mount(TimePicker, {
+    props: {
+      minTime: '09:40:10',
+      maxTime: '20:20:50',
+      columnsType: ['hour', 'minute', 'second'],
+      modelValue: ['09', '40', '10'],
+    },
+  });
+  const confirm = wrapper.find('.van-picker__confirm');
+
+  await wrapper.setProps({ modelValue: ['10', '05', '05'] });
+  await confirm.trigger('click');
+  expect(wrapper.emitted('confirm')?.[0][0]).toMatchObject({
+    selectedValues: ['10', '05', '05'],
+  });
+
+  await wrapper.setProps({ modelValue: ['20', '30', '55'] });
+  await confirm.trigger('click');
+  expect(wrapper.emitted('confirm')?.[1][0]).toMatchObject({
+    selectedValues: ['20', '20', '50'],
+  });
 });
 
 test('should time range when set props min-time', async () => {

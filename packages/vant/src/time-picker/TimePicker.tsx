@@ -92,7 +92,7 @@ export default defineComponent({
 
     const getSelectedTime = () => currentValues.value;
 
-    const columns = computed(() => {
+    const getColumns = (values: string[]) => {
       let { minHour, maxHour, minMinute, maxMinute, minSecond, maxSecond } =
         props;
 
@@ -103,7 +103,7 @@ export default defineComponent({
           second: 0,
         };
         props.columnsType.forEach((col, i) => {
-          fullTime[col] = currentValues.value[i] ?? 0;
+          fullTime[col] = values[i] ?? 0;
         });
         const { hour, minute } = fullTime;
         if (props.minTime) {
@@ -130,7 +130,7 @@ export default defineComponent({
               type,
               formatter,
               filter,
-              currentValues.value,
+              values,
             );
           case 'minute':
             return genOptions(
@@ -139,7 +139,7 @@ export default defineComponent({
               type,
               formatter,
               filter,
-              currentValues.value,
+              values,
             );
           case 'second':
             return genOptions(
@@ -148,7 +148,7 @@ export default defineComponent({
               type,
               formatter,
               filter,
-              currentValues.value,
+              values,
             );
           default:
             if (process.env.NODE_ENV !== 'production') {
@@ -159,7 +159,9 @@ export default defineComponent({
             return [];
         }
       });
-    });
+    };
+
+    const columns = computed(() => getColumns(currentValues.value));
 
     watch(currentValues, (newValues) => {
       if (!isSameValue(newValues, props.modelValue)) {
@@ -170,7 +172,10 @@ export default defineComponent({
     watch(
       () => props.modelValue,
       (newValues) => {
-        newValues = formatValueRange(newValues, columns.value);
+        const nextColumns = isSameValue(newValues, currentValues.value)
+          ? columns.value
+          : getColumns(newValues);
+        newValues = formatValueRange(newValues, nextColumns);
         if (!isSameValue(newValues, currentValues.value)) {
           currentValues.value = newValues;
         }
