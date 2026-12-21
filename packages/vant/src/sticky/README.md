@@ -61,6 +61,8 @@ export default {
 </van-sticky>
 ```
 
+The `offset-bottom` prop moves the fixed element up without reserving extra space in the page. If Sticky is the last element on the page, add matching bottom padding to the page container (e.g. `padding-bottom: 50px` in this example) so the last row of content can scroll above it.
+
 ## API
 
 ### Props

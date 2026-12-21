@@ -69,6 +69,8 @@ export default {
 </van-sticky>
 ```
 
+`offset-bottom` 不会在页面中额外占位。如果 Sticky 位于页面末尾，可以给页面容器设置与吸底距离相同的底部内边距（本例为 `padding-bottom: 50px`），避免滚动到底部时最后一行内容被遮挡。
+
 ## API
 
 ### Props
