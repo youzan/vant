@@ -400,8 +400,11 @@ export default defineComponent({
       emit('panelChange', { date });
     };
 
-    const onConfirm = () =>
-      emit('confirm', currentDate.value ?? cloneDates(currentDate.value!));
+    const onConfirm = () => {
+      if (currentDate.value) {
+        emit('confirm', cloneDates(currentDate.value));
+      }
+    };
 
     const select = (date: Date | Date[], complete?: boolean) => {
       const setCurrentDate = (date: Date | Date[]) => {
