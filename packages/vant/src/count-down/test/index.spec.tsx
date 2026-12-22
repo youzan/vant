@@ -6,6 +6,63 @@ import {
 } from '..';
 import { mount, later } from '../../../test';
 
+test.each([false, true])(
+  'should keep one animation frame when reset inside finish (millisecond: %s)',
+  (millisecond) => {
+    let now = 0;
+    const frames: FrameRequestCallback[] = [];
+    rs.spyOn(Date, 'now').mockImplementation(() => now);
+    rs.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) =>
+      frames.push(callback),
+    );
+
+    const wrapper = mount(CountDown, {
+      props: {
+        time: 100,
+        millisecond,
+        onFinish: () => (wrapper.vm as CountDownInstance).reset(),
+      },
+    });
+
+    try {
+      for (let i = 0; i < 3; i++) {
+        now += 100;
+        frames[i](now);
+        expect(wrapper.emitted('finish')).toHaveLength(i + 1);
+        expect(frames).toHaveLength(i + 2);
+      }
+    } finally {
+      wrapper.unmount();
+    }
+  },
+);
+
+test('should cancel the next frame when paused inside change', () => {
+  const pending = new Map<number, FrameRequestCallback>();
+  let id = 0;
+  rs.spyOn(Date, 'now').mockReturnValue(0);
+  rs.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+    id += 1;
+    pending.set(id, callback);
+    return id;
+  });
+  rs.spyOn(window, 'cancelAnimationFrame').mockImplementation((key) => {
+    pending.delete(key);
+  });
+  const wrapper = mount(CountDown, {
+    props: {
+      time: 100,
+      millisecond: true,
+      onChange: () => (wrapper.vm as CountDownInstance).pause(),
+    },
+  });
+  const frame = pending.get(1)!;
+  pending.delete(1);
+  frame(0);
+  expect(pending.size).toBe(0);
+  wrapper.unmount();
+});
+
 test('should emit finish event when finished', async () => {
   const wrapper = mount(CountDown, {
     props: {

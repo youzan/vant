@@ -75,36 +75,6 @@ export function useCountDown(options: UseCountDownOptions) {
     }
   };
 
-  const microTick = () => {
-    rafId = raf(() => {
-      // in case of call reset immediately after finish
-      if (counting) {
-        setRemain(getCurrentRemain());
-
-        if (remain.value > 0) {
-          microTick();
-        }
-      }
-    });
-  };
-
-  const macroTick = () => {
-    rafId = raf(() => {
-      // in case of call reset immediately after finish
-      if (counting) {
-        const remainRemain = getCurrentRemain();
-
-        if (!isSameSecond(remainRemain, remain.value) || remainRemain === 0) {
-          setRemain(remainRemain);
-        }
-
-        if (remain.value > 0) {
-          macroTick();
-        }
-      }
-    });
-  };
-
   const tick = () => {
     // should not start counting in server
     // see: https://github.com/vant-ui/vant/issues/7807
@@ -112,11 +82,25 @@ export function useCountDown(options: UseCountDownOptions) {
       return;
     }
 
-    if (options.millisecond) {
-      microTick();
-    } else {
-      macroTick();
-    }
+    rafId = raf(() => {
+      if (!counting) {
+        return;
+      }
+
+      const remaining = getCurrentRemain();
+      // Schedule before notifying listeners so a synchronous pause or reset
+      // can cancel the next frame. A finished tick never resumes a new run.
+      if (remaining > 0) {
+        tick();
+      }
+      if (
+        options.millisecond ||
+        remaining === 0 ||
+        !isSameSecond(remaining, remain.value)
+      ) {
+        setRemain(remaining);
+      }
+    });
   };
 
   const start = () => {
