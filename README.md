@@ -26,6 +26,10 @@
   ·
   &nbsp;
   <a href="./README.ja-JP.md">日本語</a>
+  &nbsp;
+  ·
+  &nbsp;
+  <a href="./README.ar-SA.md">العربية</a>
 </p>
 
 ---
