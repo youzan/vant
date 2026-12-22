@@ -125,6 +125,48 @@ test('select event when type is range', async () => {
   expect(onSelect![3][0]).toEqual([new Date(2010, 0, 13)]);
 });
 
+test('unselecting a day should not change a previously confirmed selection', async () => {
+  const wrapper = mount(Calendar, {
+    props: {
+      type: 'multiple',
+      minDate,
+      maxDate,
+      defaultDate: [minDate, getNextDay(minDate)],
+      poppable: false,
+      lazyRender: false,
+    },
+  });
+
+  await wrapper.find('.van-calendar__confirm').trigger('click');
+  const confirmed = wrapper.emitted<[Date[]]>('confirm')![0][0];
+  await wrapper.findAll('.van-calendar__day')[9].trigger('click');
+
+  expect((wrapper.vm as CalendarInstance).getSelectedDate()).toEqual([
+    getNextDay(minDate),
+  ]);
+  expect(confirmed).toEqual([minDate, getNextDay(minDate)]);
+});
+
+test('changing the confirmed date should not change the calendar selection', async () => {
+  const wrapper = mount(Calendar, {
+    props: {
+      minDate,
+      maxDate,
+      defaultDate: getNextDay(minDate),
+      poppable: false,
+      lazyRender: false,
+    },
+  });
+
+  await wrapper.find('.van-calendar__confirm').trigger('click');
+  const confirmed = wrapper.emitted<[Date]>('confirm')![0][0];
+  confirmed.setDate(15);
+
+  expect((wrapper.vm as CalendarInstance).getSelectedDate()).toEqual(
+    getNextDay(minDate),
+  );
+});
+
 test('select event when type is multiple', async () => {
   const wrapper = mount(Calendar, {
     props: {
