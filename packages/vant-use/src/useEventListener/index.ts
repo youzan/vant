@@ -34,60 +34,54 @@ export function useEventListener(
   options: UseEventListenerOptions = {},
 ) {
   if (!inBrowser) {
-    return;
+    return () => undefined;
   }
 
   const { target = window, passive = false, capture = false } = options;
 
   let cleaned = false;
-  let attached: boolean;
+  let attached: EventTarget | undefined;
+  let stopWatch: WatchStopHandle | undefined;
 
-  const add = (target?: TargetRef) => {
-    if (cleaned) {
-      return;
-    }
-    const element = unref(target);
-
-    if (element && !attached) {
-      element.addEventListener(type, listener, {
-        capture,
-        passive,
-      });
-      attached = true;
+  const remove = () => {
+    if (attached) {
+      attached.removeEventListener(type, listener, capture);
+      attached = undefined;
     }
   };
 
-  const remove = (target?: TargetRef) => {
-    if (cleaned) {
-      return;
-    }
+  const update = () => {
     const element = unref(target);
 
-    if (element && attached) {
-      element.removeEventListener(type, listener, capture);
-      attached = false;
+    if (element !== attached) {
+      remove();
+      element?.addEventListener(type, listener, { capture, passive });
+      attached = element;
     }
   };
 
-  onUnmounted(() => remove(target));
-  onDeactivated(() => remove(target));
-  onMountedOrActivated(() => add(target));
+  const pause = () => {
+    stopWatch?.();
+    stopWatch = undefined;
+    remove();
+  };
 
-  let stopWatch: WatchStopHandle;
-
-  if (isRef(target)) {
-    stopWatch = watch(target, (val, oldVal) => {
-      remove(oldVal);
-      add(val);
-    });
-  }
+  onUnmounted(pause);
+  onDeactivated(pause);
+  onMountedOrActivated(() => {
+    if (!cleaned) {
+      update();
+      if (isRef(target)) {
+        stopWatch = watch(target, update);
+      }
+    }
+  });
 
   /**
    * Clean up the event listener
    */
   return () => {
-    stopWatch?.();
-    remove(target);
     cleaned = true;
+    pause();
   };
 }
