@@ -26,6 +26,10 @@
   ·
   &nbsp;
   <a href="./README.zh-CN.md">中文介绍</a>
+  &nbsp;
+  ·
+  &nbsp;
+  <a href="./README.ar-SA.md">العربية</a>
 </p>
 
 ---
