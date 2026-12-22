@@ -130,7 +130,7 @@ export default defineComponent({
 
       value = clamp(value, min, max);
       const diff = Math.round((value - min) / step) * step;
-      return addNumber(min, diff);
+      return clamp(addNumber(min, diff), min, max);
     };
 
     const updateStartValue = () => {
@@ -214,7 +214,9 @@ export default defineComponent({
       }
 
       touch.start(event);
-      current = props.modelValue;
+      current = isRange(props.modelValue)
+        ? [...props.modelValue]
+        : props.modelValue;
       updateStartValue();
 
       dragStatus.value = 'start';

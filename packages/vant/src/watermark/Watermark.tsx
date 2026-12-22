@@ -58,7 +58,7 @@ export default defineComponent({
           return (
             <image
               href={imageBase64.value}
-              // Compatite for versions below Safari 12
+              // Compatible for versions below Safari 12
               // More detail: https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/xlink:href
               // @ts-ignore
               xlink:href={imageBase64.value}
@@ -97,7 +97,7 @@ export default defineComponent({
           width={svgWidth}
           height={svgHeight}
           xmlns="http://www.w3.org/2000/svg"
-          // xlink namespace for compatite image xlink attribute
+          // xlink namespace for compatible image xlink attribute
           // @ts-ignore
           xmlns:xlink="http://www.w3.org/1999/xlink"
           style={{
