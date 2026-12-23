@@ -38,8 +38,13 @@
   white-space: pre-wrap;
   word-break: break-all;
   text-align: center;
-  background: var(--van-toast-background);
   border-radius: var(--van-toast-radius);
+
+  // Toast renders as a Popup. Keep its background when Popup CSS loads later.
+  &,
+  &.van-popup {
+    background: var(--van-toast-background);
+  }
 
   &--break {
     &-normal {
