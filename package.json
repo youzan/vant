@@ -5,6 +5,7 @@
     "dev": "pnpm --dir ./packages/vant dev",
     "lint": "rs lint",
     "test": "pnpm --dir ./packages/vant test",
+    "test:cli": "pnpm --dir ./packages/vant-cli test",
     "test:watch": "pnpm --dir ./packages/vant test:watch",
     "test:update": "pnpm --dir ./packages/vant test:update",
     "test:coverage": "pnpm --dir ./packages/vant test:coverage",

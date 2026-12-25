@@ -245,6 +245,9 @@ importers:
         specifier: ^5.4.0
         version: 5.4.0(@rsbuild/core@2.3.8)(@rspack/core@2.3.6(@swc/helpers@0.5.24))(@vue/compiler-sfc@3.5.47)(esbuild@0.28.2)(rollup@4.50.1)(vite@5.4.20(@types/node@24.19.4)(less@4.9.1)(sass-embedded@1.100.0)(sass@1.100.0)(terser@5.51.4))(vue@3.5.47(typescript@5.9.3))
     devDependencies:
+      '@rstest/core':
+        specifier: ^0.12.6
+        version: 0.12.6(jsdom@25.0.1)
       '@types/fs-extra':
         specifier: ^11.0.4
         version: 11.0.4

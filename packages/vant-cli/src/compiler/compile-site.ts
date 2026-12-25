@@ -64,6 +64,9 @@ export async function compileSite(isProd = false) {
       pluginLess(),
     ],
     source: {
+      // npm dependencies may ship syntax newer than browserslist allows,
+      // so transpile them too, except core-js, which may break if transpiled
+      include: [{ not: /[\\/]core-js[\\/]/ }],
       entry: {
         index: join(SITE_SRC_DIR, 'desktop/main.js'),
         mobile: join(SITE_SRC_DIR, 'mobile/main.js'),
