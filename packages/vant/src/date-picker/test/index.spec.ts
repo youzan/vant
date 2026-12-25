@@ -1,5 +1,5 @@
 import { nextTick } from 'vue';
-import { later, mount } from '../../../test';
+import { later, mount, triggerDrag } from '../../../test';
 import DatePicker from '..';
 import type {
   PickerOption,
@@ -50,6 +50,39 @@ test('should emit cancel event correctly', async () => {
     selectedValues: ['2030', '01', '01'],
     selectedIndexes: [0, 0, 0],
   });
+});
+
+test('should emit scroll-into event after dragging the column', async () => {
+  const wrapper = mount(DatePicker, {
+    props: {
+      modelValue: ['2020', '01', '01'],
+      minDate: new Date(2020, 0, 1),
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[1];
+  triggerDrag(column, 0, -100);
+  await column.find('ul').trigger('transitionend');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 1, currentOption: { text: '03', value: '03' } }],
+  ]);
+});
+
+test('should emit scroll-into event after clicking an option', async () => {
+  const wrapper = mount(DatePicker, {
+    props: {
+      modelValue: ['2020', '01', '01'],
+      minDate: new Date(2020, 0, 1),
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[1];
+  await column.findAll('.van-picker-column__item')[1].trigger('click');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 1, currentOption: { text: '02', value: '02' } }],
+  ]);
 });
 
 test('should allow to dynamically set value', async () => {

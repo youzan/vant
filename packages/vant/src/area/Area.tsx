@@ -47,7 +47,7 @@ export default defineComponent({
 
   props: areaProps,
 
-  emits: ['change', 'confirm', 'cancel', 'update:modelValue'],
+  emits: ['change', 'confirm', 'cancel', 'scrollInto', 'update:modelValue'],
 
   setup(props, { emit, slots }) {
     const codes = ref<string[]>([]);
@@ -57,6 +57,7 @@ export default defineComponent({
     const onChange = (...args: unknown[]) => emit('change', ...args);
     const onCancel = (...args: unknown[]) => emit('cancel', ...args);
     const onConfirm = (...args: unknown[]) => emit('confirm', ...args);
+    const onScrollInto = (...args: unknown[]) => emit('scrollInto', ...args);
 
     watch(
       codes,
@@ -105,6 +106,7 @@ export default defineComponent({
         onChange={onChange}
         onCancel={onCancel}
         onConfirm={onConfirm}
+        onScrollInto={onScrollInto}
         {...pick(props, INHERIT_PROPS)}
       />
     );

@@ -90,6 +90,37 @@ test('should emit change event after dragging options', async () => {
   expect(params?.[0].selectedValues).toEqual(['120000', '120100', '120101']);
 });
 
+test('should emit scroll-into event after dragging the column', async () => {
+  const wrapper = mount(Area, {
+    props: {
+      areaList,
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[2];
+  triggerDrag(column, 0, -100);
+  await column.find('ul').trigger('transitionend');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 2, currentOption: { text: '西城区', value: '110102' } }],
+  ]);
+});
+
+test('should emit scroll-into event after clicking an option', async () => {
+  const wrapper = mount(Area, {
+    props: {
+      areaList,
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[2];
+  await column.findAll('.van-picker-column__item')[1].trigger('click');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 2, currentOption: { text: '西城区', value: '110102' } }],
+  ]);
+});
+
 test('should render two columns when columns-num prop is two', async () => {
   const wrapper = mount(Area, {
     props: {
