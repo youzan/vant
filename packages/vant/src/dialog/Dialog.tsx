@@ -200,6 +200,7 @@ export default defineComponent({
       <div class={[BORDER_TOP, bem('footer')]}>
         {props.showCancelButton && (
           <Button
+            type="default"
             size="large"
             text={props.cancelButtonText || t('cancel')}
             class={bem('cancel')}
@@ -211,6 +212,7 @@ export default defineComponent({
         )}
         {props.showConfirmButton && (
           <Button
+            type="default"
             size="large"
             text={props.confirmButtonText || t('confirm')}
             class={[bem('confirm'), { [BORDER_LEFT]: props.showCancelButton }]}

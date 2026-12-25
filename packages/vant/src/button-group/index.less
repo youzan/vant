@@ -1,0 +1,61 @@
+.van-button-group {
+  display: inline-flex;
+
+  > .van-button {
+    // only reset the inner corners, the outer ones depend on the round and square props
+    &:not(:first-child) {
+      margin-left: 0;
+      border-left-width: 0;
+
+      &,
+      &::after {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+    }
+
+    &:not(:last-child) {
+      &,
+      &::after {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+
+      &::after {
+        border-right-width: 0;
+      }
+    }
+
+    // separate filled buttons, whose border has the same color as the background
+    // the color prop keeps the default type, but sets an inline background and border
+    &:not(:first-child):not(.van-button--plain) {
+      &:not(.van-button--default),
+      &[style*='background'][style*='border'] {
+        box-shadow: -1px 0 0 0 rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    // large buttons have no padding, they rely on the width of the container
+    &--large {
+      padding: var(--van-button-normal-padding);
+
+      &:not(.van-button--block) {
+        flex: auto;
+        width: auto;
+      }
+    }
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+
+  // doubled to outweigh the rules of large buttons
+  &&--block > .van-button {
+    flex: 1;
+    min-width: 0;
+    // flex-grow only shares the space left by the padding, so use the same one for all sizes
+    padding: 0 var(--van-padding-xs);
+  }
+}

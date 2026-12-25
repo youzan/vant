@@ -10,10 +10,11 @@
 
 ```js
 import { createApp } from 'vue';
-import { Button } from 'vant';
+import { Button, ButtonGroup } from 'vant';
 
 const app = createApp();
 app.use(Button);
+app.use(ButtonGroup);
 ```
 
 ## 代码演示
@@ -132,6 +133,48 @@ app.use(Button);
 </van-button>
 ```
 
+### 按钮组
+
+通过 `ButtonGroup` 组件可以将多个按钮组合在一起，形成按钮组。可以通过 `type`、`size`、`round` 属性统一设置组内按钮的样式，单个按钮上设置的属性优先级更高。
+
+```html
+<van-button-group type="primary">
+  <van-button>按钮 1</van-button>
+  <van-button>按钮 2</van-button>
+  <van-button>按钮 3</van-button>
+</van-button-group>
+
+<van-button-group type="primary" size="small">
+  <van-button>按钮 1</van-button>
+  <van-button>按钮 2</van-button>
+  <van-button>按钮 3</van-button>
+</van-button-group>
+
+<van-button-group type="primary" round>
+  <van-button>按钮 1</van-button>
+  <van-button>按钮 2</van-button>
+  <van-button>按钮 3</van-button>
+</van-button-group>
+```
+
+使用 `ButtonGroup` 时，需要注意以下几点：
+
+- 只有作为按钮组直接子元素的 `van-button` 才会连接在一起。被 Popover、Badge 等组件包裹的按钮不会连接，其他元素应放在按钮组外部。
+- 隐藏组内的按钮时，请使用 `v-if` 而不是 `v-show`。
+- 按钮不会自动换行或滚动，请确保可用宽度能容纳所有按钮。
+- 同一组内的按钮应使用相同的 `hairline` 设置。
+
+### 块级按钮组
+
+按钮组的宽度默认由组内的按钮决定，通过 `block` 属性可以让按钮组填充整个父元素，组内的按钮会平分宽度。
+
+```html
+<van-button-group type="primary" block>
+  <van-button>按钮 1</van-button>
+  <van-button>按钮 2</van-button>
+</van-button-group>
+```
+
 ### 动画按钮
 
 搭配 Button 和 [Swipe 组件](/#/zh-CN/swipe)，可以实现垂直滚动的动画按钮效果。
@@ -160,7 +203,7 @@ app.use(Button);
 
 ## API
 
-### Props
+### Button Props
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
@@ -187,20 +230,35 @@ app.use(Button);
 | to | 点击后跳转的目标路由对象，等同于 Vue Router 的 [to 属性](https://router.vuejs.org/zh/api/interfaces/RouterLinkProps.html#Properties-to) | _string \| object_ | - |
 | replace | 是否在跳转时替换当前页面历史 | _boolean_ | `false` |
 
-### Events
+### ButtonGroup Props
+
+| 参数 | 说明 | 类型 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型，可选值为 `primary` `success` `warning` `danger` | _string_ | - |
+| size | 尺寸，可选值为 `large` `small` `mini` | _string_ | - |
+| block | 是否填充整个父元素，并让组内的按钮平分宽度 | _boolean_ | `false` |
+| round | 是否为圆形按钮 | _boolean_ | `false` |
+
+### Button Events
 
 | 事件名     | 说明                                     | 回调参数            |
 | ---------- | ---------------------------------------- | ------------------- |
 | click      | 点击按钮，且按钮状态不为加载或禁用时触发 | _event: MouseEvent_ |
 | touchstart | 开始触摸按钮时触发                       | _event: TouchEvent_ |
 
-### Slots
+### Button Slots
 
 | 名称    | 说明           |
 | ------- | -------------- |
 | default | 按钮内容       |
 | icon    | 自定义图标     |
 | loading | 自定义加载图标 |
+
+### ButtonGroup Slots
+
+| 名称    | 说明       |
+| ------- | ---------- |
+| default | 按钮组内容 |
 
 ### 类型定义
 
@@ -211,6 +269,7 @@ import type {
   ButtonType,
   ButtonSize,
   ButtonProps,
+  ButtonGroupProps,
   ButtonNativeType,
   ButtonIconPosition,
 } from 'vant';

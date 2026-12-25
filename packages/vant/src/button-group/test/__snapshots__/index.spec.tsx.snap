@@ -1,0 +1,26 @@
+// Rstest Snapshot v1
+
+exports[`should render button group correctly 1`] = `
+<div class="van-button-group">
+  <button
+    type="button"
+    class="van-button van-button--default van-button--normal"
+  >
+    <div class="van-button__content">
+      <span class="van-button__text">
+        Button 1
+      </span>
+    </div>
+  </button>
+  <button
+    type="button"
+    class="van-button van-button--success van-button--normal"
+  >
+    <div class="van-button__content">
+      <span class="van-button__text">
+        Button 2
+      </span>
+    </div>
+  </button>
+</div>
+`;
