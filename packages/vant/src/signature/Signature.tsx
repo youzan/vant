@@ -123,10 +123,10 @@ export default defineComponent({
       const empty = document.createElement('canvas');
       empty.width = canvas.width;
       empty.height = canvas.height;
-      if (props.backgroundColor) {
-        const emptyCtx = empty.getContext('2d');
-        setCanvasBgColor(emptyCtx);
-      }
+      // Always create the context, even without a background color: Firefox may
+      // encode a blank canvas differently depending on whether it has a context
+      const emptyCtx = empty.getContext('2d');
+      setCanvasBgColor(emptyCtx);
       return canvas.toDataURL() === empty.toDataURL();
     };
 

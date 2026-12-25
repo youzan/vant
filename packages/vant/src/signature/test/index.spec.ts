@@ -60,6 +60,24 @@ test('submit() should output a valid canvas', async () => {
   expect(data.image).toBe('');
 });
 
+test('should submit an empty image in Firefox when nothing is drawn', async () => {
+  // Firefox adds a metadata chunk to the PNG exported from a blank canvas,
+  // but only if the canvas has a rendering context.
+  const getContext = rs.spyOn(HTMLCanvasElement.prototype, 'getContext');
+  const toDataURL = rs.spyOn(HTMLCanvasElement.prototype, 'toDataURL');
+  toDataURL.mockImplementation(function (this: HTMLCanvasElement) {
+    const hasContext = getContext.mock.contexts.includes(this);
+    return `data:image/png;base64,blank${hasContext ? 'deBG' : ''}`;
+  });
+
+  const wrapper = mount(Signature);
+  await wrapper.find('.van-button--primary').trigger('click');
+
+  expect(wrapper.emitted('submit')![0]).toEqual([
+    { image: '', canvas: wrapper.find('canvas').element },
+  ]);
+});
+
 test('should render tips correctly', async () => {
   const createElement = document.createElement.bind(document);
 
