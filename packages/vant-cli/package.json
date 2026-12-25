@@ -28,7 +28,8 @@
     "build": "rimraf ./lib && tsc",
     "dev": "tsc --watch",
     "prepare": "pnpm build",
-    "release": "rm -rf ./site/node_modules && vant-cli release"
+    "release": "rm -rf ./site/node_modules && vant-cli release",
+    "test": "rstest run"
   },
   "dependencies": {
     "@babel/core": "^7.29.17",
@@ -70,6 +71,7 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
+    "@rstest/core": "^0.12.6",
     "@types/fs-extra": "^11.0.4",
     "@types/less": "^3.0.8",
     "@types/lodash": "^4.17.28",
