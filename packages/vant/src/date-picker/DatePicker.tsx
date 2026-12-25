@@ -63,7 +63,7 @@ export default defineComponent({
 
   props: datePickerProps,
 
-  emits: ['confirm', 'cancel', 'change', 'update:modelValue'],
+  emits: ['confirm', 'cancel', 'change', 'scrollInto', 'update:modelValue'],
 
   setup(props, { emit, slots }) {
     const currentValues = ref<string[]>(props.modelValue);
@@ -198,6 +198,7 @@ export default defineComponent({
     const onChange = (...args: unknown[]) => emit('change', ...args);
     const onCancel = (...args: unknown[]) => emit('cancel', ...args);
     const onConfirm = (...args: unknown[]) => emit('confirm', ...args);
+    const onScrollInto = (...args: unknown[]) => emit('scrollInto', ...args);
 
     useExpose<DatePickerExpose>({ confirm, getSelectedDate });
 
@@ -210,6 +211,7 @@ export default defineComponent({
         onChange={onChange}
         onCancel={onCancel}
         onConfirm={onConfirm}
+        onScrollInto={onScrollInto}
         {...pick(props, pickerInheritKeys)}
       />
     );

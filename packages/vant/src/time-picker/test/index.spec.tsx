@@ -1,6 +1,6 @@
 import TimePicker from '../TimePicker';
 import { Picker } from '../../picker';
-import { mount } from '../../../test';
+import { mount, triggerDrag } from '../../../test';
 import type { PickerOption } from '../../picker';
 
 function filter(type: string, options: PickerOption[]): PickerOption[] {
@@ -181,6 +181,37 @@ test('should emit cancel event after clicking the cancel button', () => {
 
   wrapper.find('.van-picker__cancel').trigger('click');
   expect(wrapper.emitted('cancel')).toBeTruthy();
+});
+
+test('should emit scroll-into event after dragging the column', async () => {
+  const wrapper = mount(TimePicker, {
+    props: {
+      modelValue: ['12', '00'],
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[1];
+  triggerDrag(column, 0, -100);
+  await column.find('ul').trigger('transitionend');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 1, currentOption: { text: '02', value: '02' } }],
+  ]);
+});
+
+test('should emit scroll-into event after clicking an option', async () => {
+  const wrapper = mount(TimePicker, {
+    props: {
+      modelValue: ['12', '00'],
+    },
+  });
+
+  const column = wrapper.findAll('.van-picker-column')[1];
+  await column.findAll('.van-picker-column__item')[1].trigger('click');
+
+  expect(wrapper.emitted('scrollInto')).toEqual([
+    [{ columnIndex: 1, currentOption: { text: '01', value: '01' } }],
+  ]);
 });
 
 test('should emit confirm event correctly after setting values', async () => {
