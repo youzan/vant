@@ -29,6 +29,7 @@ import {
 
 // Composables
 import {
+  raf,
   doubleRaf,
   useChildren,
   useEventListener,
@@ -301,6 +302,22 @@ export default defineComponent({
 
     const resize = () => initialize(state.active);
 
+    const correctSize = () => {
+      if (!root.value || !state.rect || isHidden(root)) {
+        return;
+      }
+
+      const { offsetWidth, offsetHeight } = root.value;
+      const [newSize, oldSize] = props.vertical
+        ? [offsetHeight, state.rect.height]
+        : [offsetWidth, state.rect.width];
+
+      // ignore the change if the root is stretched by the track itself
+      if (newSize !== oldSize && newSize !== trackSize.value) {
+        resize();
+      }
+    };
+
     let touchStartTime: number;
 
     const onTouchStart = (event: TouchEvent) => {
@@ -471,7 +488,13 @@ export default defineComponent({
       }
     });
 
-    onMounted(initialize);
+    onMounted(() => {
+      initialize();
+      // the container size may change right after mount,
+      // e.g. the scrollbar disappears when the layout is settled
+      // https://github.com/vant-ui/vant/issues/13748
+      raf(correctSize);
+    });
     onActivated(() => initialize(state.active));
     onPopupReopen(() => initialize(state.active));
     onDeactivated(stopAutoplay);

@@ -1,4 +1,4 @@
-import { ref, onMounted } from 'vue';
+import { ref, KeepAlive, onMounted } from 'vue';
 import { mount, later, trigger, triggerDrag } from '../../../test';
 import { Swipe } from '..';
 import { SwipeItem } from '../../swipe-item';
@@ -359,4 +359,118 @@ test('should emit drag-start and drag-end events correctly', async () => {
   expect(dragStart).toHaveBeenCalledWith({ index: 1 });
   expect(dragEnd).toHaveBeenCalledTimes(2);
   expect(dragEnd).toHaveBeenCalledWith({ index: 0 });
+});
+
+const mountResizable = (props) =>
+  mount(
+    {
+      props: {
+        size: {
+          type: Number,
+          default: 100,
+        },
+      },
+      render() {
+        const style = { width: `${this.size}px`, height: `${this.size}px` };
+        return (
+          <Swipe style={style} {...props}>
+            <SwipeItem>1</SwipeItem>
+            <SwipeItem>2</SwipeItem>
+            <SwipeItem>3</SwipeItem>
+          </Swipe>
+        );
+      },
+    },
+    // jsdom caches the computed style of detached elements
+    { attachTo: document.body },
+  );
+
+test('should correct the width when the container is resized right after mount', async () => {
+  const wrapper = mountResizable({ initialSwipe: 1 });
+  const track = wrapper.find('.van-swipe__track');
+  const item = wrapper.find('.van-swipe-item');
+
+  await wrapper.setProps({ size: 115 });
+  expect(wrapper.element.offsetWidth).toEqual(115);
+  expect(item.style.width).toEqual('100px');
+
+  await later(50);
+  expect(item.style.width).toEqual('115px');
+  expect(track.style.width).toEqual('345px');
+  expect(track.style.transform).toEqual('translateX(-115px)');
+});
+
+test('should correct the height when the vertical container is resized right after mount', async () => {
+  const wrapper = mountResizable({ initialSwipe: 1, vertical: true });
+  const track = wrapper.find('.van-swipe__track');
+  const item = wrapper.find('.van-swipe-item');
+
+  await wrapper.setProps({ size: 115 });
+  expect(wrapper.element.offsetHeight).toEqual(115);
+  expect(item.style.height).toEqual('100px');
+
+  await later(50);
+  expect(item.style.height).toEqual('115px');
+  expect(track.style.height).toEqual('345px');
+  expect(track.style.transform).toEqual('translateY(-115px)');
+});
+
+test('should not reset the position after mount if the container size is unchanged', async () => {
+  const wrapper = mountResizable();
+  const track = wrapper.find('.van-swipe__track');
+
+  trigger(track, 'touchstart', 30, 0);
+  await trigger(track, 'touchmove', 0, 0);
+  expect(track.style.transform).toEqual('translateX(-30px)');
+
+  await later(50);
+  expect(track.style.transform).toEqual('translateX(-30px)');
+});
+
+test('should not correct the size if the root is stretched by the track', async () => {
+  const wrapper = mountResizable();
+  const item = wrapper.find('.van-swipe-item');
+
+  await wrapper.setProps({ size: 300 });
+  expect(wrapper.element.offsetWidth).toEqual(300);
+
+  await later(50);
+  expect(item.style.width).toEqual('100px');
+});
+
+test('should not restart autoplay if deactivated right after mount', async () => {
+  rs.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockImplementation(
+    function () {
+      return this.isConnected ? document.body : null;
+    },
+  );
+  rs.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(
+    function () {
+      return this.isConnected ? 100 : 0;
+    },
+  );
+
+  const onChange = rs.fn();
+  const wrapper = mount(
+    {
+      props: {
+        show: {
+          type: Boolean,
+          default: true,
+        },
+      },
+      render() {
+        return (
+          <KeepAlive>
+            {this.show ? <Component autoplay={10} onChange={onChange} /> : null}
+          </KeepAlive>
+        );
+      },
+    },
+    { attachTo: document.body },
+  );
+
+  await wrapper.setProps({ show: false });
+  await later(100);
+  expect(onChange).toHaveBeenCalledTimes(0);
 });
