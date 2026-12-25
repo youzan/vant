@@ -31,7 +31,9 @@ export default defineComponent({
 
   props: actionBarIconProps,
 
-  setup(props, { slots }) {
+  emits: ['click'],
+
+  setup(props, { emit, slots }) {
     const route = useRoute();
 
     useParent(ACTION_BAR_KEY);
@@ -66,8 +68,9 @@ export default defineComponent({
       );
     };
 
-    const onClick = () => {
+    const onClick = (event: MouseEvent) => {
       if (!props.disabled) {
+        emit('click', event);
         route();
       }
     };

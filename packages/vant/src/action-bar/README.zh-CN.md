@@ -127,6 +127,12 @@ export default {
 | to | 点击后跳转的目标路由对象，等同于 Vue Router 的 [to 属性](https://router.vuejs.org/zh/api/interfaces/RouterLinkProps.html#Properties-to) | _string \| object_ | - |
 | replace | 是否在跳转时替换当前页面历史 | _boolean_ | `false` |
 
+### ActionBarIcon Events
+
+| 事件名 | 说明                           | 回调参数            |
+| ------ | ------------------------------ | ------------------- |
+| click  | 点击图标，且图标未被禁用时触发 | _event: MouseEvent_ |
+
 ### ActionBarIcon Slots
 
 | 名称    | 说明       |

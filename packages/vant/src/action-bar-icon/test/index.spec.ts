@@ -113,3 +113,42 @@ test('should have correct class and tabindex when not disabled', async () => {
   expect(wrapper.classes()).not.toContain('van-action-bar-icon--disabled');
   expect(wrapper.attributes('tabindex')).toBe('0');
 });
+
+test('should emit click event and navigate when clicked', async () => {
+  const push = rs.fn();
+  const onClick = rs.fn();
+  const wrapper = mount(ActionBarIcon, {
+    props: {
+      to: '/foo',
+      onClick,
+    },
+    global: {
+      mocks: { $router: { push } },
+    },
+  });
+
+  await wrapper.trigger('click');
+  expect(onClick).toHaveBeenCalledTimes(1);
+  expect(onClick.mock.calls[0][0]).toBeInstanceOf(MouseEvent);
+  expect(push).toHaveBeenCalledTimes(1);
+  expect(push).toHaveBeenCalledWith('/foo');
+});
+
+test('should not emit click event or navigate when disabled', async () => {
+  const push = rs.fn();
+  const onClick = rs.fn();
+  const wrapper = mount(ActionBarIcon, {
+    props: {
+      to: '/foo',
+      disabled: true,
+      onClick,
+    },
+    global: {
+      mocks: { $router: { push } },
+    },
+  });
+
+  await wrapper.trigger('click');
+  expect(onClick).not.toHaveBeenCalled();
+  expect(push).not.toHaveBeenCalled();
+});
