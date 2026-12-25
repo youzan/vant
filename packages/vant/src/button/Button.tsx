@@ -14,6 +14,10 @@ import {
   createNamespace,
   BORDER_SURROUND,
 } from '../utils';
+import { BUTTON_GROUP_KEY } from '../button-group/ButtonGroup';
+
+// Composables
+import { useParent } from '@vant/use';
 import { useRoute, routeProps } from '../composables/use-route';
 
 // Components
@@ -34,12 +38,15 @@ export const buttonProps = extend({}, routeProps, {
   tag: makeStringProp<keyof HTMLElementTagNameMap>('button'),
   text: String,
   icon: String,
-  type: makeStringProp<ButtonType>('default'),
-  size: makeStringProp<ButtonSize>('normal'),
+  type: String as PropType<ButtonType>,
+  size: String as PropType<ButtonSize>,
   color: String,
   block: Boolean,
   plain: Boolean,
-  round: Boolean,
+  round: {
+    type: Boolean as PropType<boolean | null>,
+    default: null,
+  },
   square: Boolean,
   loading: Boolean,
   hairline: Boolean,
@@ -63,6 +70,7 @@ export default defineComponent({
 
   setup(props, { emit, slots }) {
     const route = useRoute();
+    const { parent: group } = useParent(BUTTON_GROUP_KEY);
 
     const renderLoadingIcon = () => {
       if (slots.loading) {
@@ -146,10 +154,10 @@ export default defineComponent({
     return () => {
       const {
         tag,
-        type,
-        size,
+        // props omitted on the button are inherited from the group
+        type = group?.props.type ?? 'default',
+        size = group?.props.size ?? 'normal',
         block,
-        round,
         plain,
         square,
         loading,
@@ -158,6 +166,8 @@ export default defineComponent({
         nativeType,
         iconPosition,
       } = props;
+
+      const round = props.round ?? group?.props.round;
 
       const classes = [
         bem([
