@@ -117,7 +117,7 @@ Use the `content` slot to pass HTML as watermark. Only supports inline styles, a
 The component exports the following type definitions:
 
 ```ts
-import type { WaterProps } from 'vant';
+import type { WatermarkProps } from 'vant';
 ```
 
 ## Theming
