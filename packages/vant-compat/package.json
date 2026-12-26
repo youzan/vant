@@ -33,10 +33,10 @@
   "author": "chenjiahan",
   "license": "MIT",
   "devDependencies": {
-    "@rslib/core": "^1.1.1",
-    "@vue/runtime-core": "^3.5.47",
+    "@rslib/core": "^1.1.4",
+    "@vue/runtime-core": "^3.5.48",
     "typescript": "^5.9.3",
     "vant": "workspace:*",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   }
 }

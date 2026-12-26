@@ -37,7 +37,7 @@
   "author": "chenjiahan",
   "license": "MIT",
   "devDependencies": {
-    "@rslib/core": "^1.1.1",
+    "@rslib/core": "^1.1.4",
     "typescript": "^5.9.3"
   }
 }
