@@ -104,6 +104,39 @@ test('should move to next option when default option is disabled', async () => {
   expect(params?.[0].selectedValues).toEqual(['A2', 'B3']);
 });
 
+test('should select the first enabled option of the next column after the parent column changed', async () => {
+  const wrapper = mount(Picker, {
+    props: {
+      columns: [
+        {
+          text: 'A1',
+          value: 'A1',
+          children: [
+            { text: 'B1', value: 'B1' },
+            { text: 'B2', value: 'B2' },
+          ],
+        },
+        {
+          text: 'A2',
+          value: 'A2',
+          children: [
+            { text: 'B3', value: 'B3', disabled: true },
+            { text: 'B4', value: 'B4' },
+          ],
+        },
+      ],
+    },
+  });
+
+  await wrapper.findAll('.van-picker-column__item')[1].trigger('click');
+  await wrapper.find('.van-picker__confirm').trigger('click');
+
+  const params = wrapper.emitted<PickerConfirmEventParams[]>('confirm')?.[0];
+  expect(params?.[0].selectedValues).toEqual(['A2', 'B4']);
+  expect(params?.[0].selectedIndexes).toEqual([1, 1]);
+  expect(wrapper.emitted('update:modelValue')?.pop()).toEqual([['A2', 'B4']]);
+});
+
 test('should move to first option when all options are disabled', () => {
   const wrapper = mount(Picker, {
     props: {

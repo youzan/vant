@@ -162,7 +162,7 @@ export default defineComponent({
           if (!isOptionExist(options, value, fields.value)) {
             setValue(
               index,
-              options.length ? options[0][fields.value.value] : undefined,
+              getFirstEnabledOption(options)?.[fields.value.value],
             );
           }
         });
