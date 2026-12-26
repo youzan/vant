@@ -7,6 +7,7 @@ export { calendarProps } from './Calendar';
 export type { CalendarProps } from './Calendar';
 export type {
   CalendarType,
+  CalendarSwitchMode,
   CalendarDayItem,
   CalendarDayType,
   CalendarInstance,

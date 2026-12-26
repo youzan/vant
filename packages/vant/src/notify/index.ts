@@ -12,7 +12,12 @@ export {
 } from './function-call';
 
 export type { NotifyProps } from './Notify';
-export type { NotifyType, NotifyOptions, NotifyThemeVars } from './types';
+export type {
+  NotifyType,
+  NotifyOptions,
+  NotifyPosition,
+  NotifyThemeVars,
+} from './types';
 
 declare module 'vue' {
   export interface GlobalComponents {

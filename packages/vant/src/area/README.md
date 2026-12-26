@@ -169,7 +169,7 @@ Use [ref](https://vuejs.org/guide/essentials/template-refs.html) to get Area ins
 The component exports the following type definitions:
 
 ```ts
-import type { AreaProps, AreaList, AreaInstance, AreaColumnOption } from 'vant';
+import type { AreaProps, AreaList, AreaInstance } from 'vant';
 ```
 
 `AreaInstance` is the type of component instance:
