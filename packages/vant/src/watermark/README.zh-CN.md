@@ -117,7 +117,7 @@ app.use(Watermark);
 组件导出以下类型定义：
 
 ```ts
-import type { WaterProps } from 'vant';
+import type { WatermarkProps } from 'vant';
 ```
 
 ## 主题定制
