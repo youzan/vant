@@ -11,6 +11,7 @@ export type {
   PopoverTrigger,
   PopoverThemeVars,
   PopoverPlacement,
+  PopoverActionsDirection,
 } from './types';
 
 declare module 'vue' {
