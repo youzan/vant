@@ -1,4 +1,5 @@
 import { ref } from 'vue';
+import { doubleRaf } from '@vant/use';
 import { mount, later, triggerDrag, mockScrollTop } from '../../../test';
 import { Tab } from '..';
 import { Tabs, TabsInstance } from '../../tabs';
@@ -109,6 +110,26 @@ test('swipe switch tab after swiping tab content', async () => {
   expect(wrapper.html()).toMatchSnapshot();
 
   await later();
+  wrapper.unmount();
+});
+
+test('should mark only inactive swipe items after switching tabs', async () => {
+  const wrapper = mount({
+    render: () => (
+      <Tabs swipeable>
+        <Tab title="A">First</Tab>
+        <Tab title="B">Second</Tab>
+      </Tabs>
+    ),
+  });
+
+  await new Promise(doubleRaf);
+  await wrapper.findAll('.van-tab')[1].trigger('click');
+  await new Promise(doubleRaf);
+
+  const panels = wrapper.findAll('.van-swipe-item');
+  expect(panels[0].classes()).toContain('van-tab__panel-wrapper--inactive');
+  expect(panels[1].classes()).not.toContain('van-tab__panel-wrapper--inactive');
   wrapper.unmount();
 });
 
