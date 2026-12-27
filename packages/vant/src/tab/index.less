@@ -7,7 +7,8 @@
       width: 100%;
     }
 
-    &-wrapper--inactive {
+    // Override SwipeItem height regardless of stylesheet order.
+    &-wrapper--inactive.van-swipe-item {
       height: 0;
       overflow: visible;
     }
