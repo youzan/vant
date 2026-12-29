@@ -59,6 +59,7 @@ export default defineComponent({
   setup(props, { slots }) {
     const id = useId();
     const inited = ref(false);
+    const titleRef = ref<ComponentInstance>();
     const instance = getCurrentInstance();
     const { parent, index } = useParent(TABS_KEY);
 
@@ -114,7 +115,7 @@ export default defineComponent({
         key={id}
         v-slots={{ title: slots.title }}
         id={`${parent.id}-${index.value}`}
-        ref={parent.setTitleRefs(index.value)}
+        ref={titleRef}
         style={parsedStyle.value}
         class={parsedClass.value}
         isActive={active.value}
@@ -157,6 +158,7 @@ export default defineComponent({
 
     useExpose({
       id,
+      titleRef,
       renderTitle,
     });
 

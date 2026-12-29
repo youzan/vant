@@ -514,3 +514,46 @@ test('should re-render when line-width or line-height changed', async () => {
   expect(line.style.width).toEqual('30px');
   expect(line.style.height).toEqual('10px');
 });
+
+test('should move the line to the active tab when tabs are removed or replaced', async () => {
+  // useId returns the same id for all tabs in the test environment
+  rs.stubEnv('NODE_ENV', 'development');
+  rs.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(
+    function (this: HTMLElement) {
+      return Array.from(this.parentElement!.children).indexOf(this) * 100;
+    },
+  );
+
+  const wrapper = mount({
+    data() {
+      return { active: 'b', names: ['a', 'b', 'c'] };
+    },
+    render() {
+      return (
+        <Tabs v-model:active={this.active}>
+          {this.names.map((name) => (
+            <Tab key={name} name={name} title={name} />
+          ))}
+        </Tabs>
+      );
+    },
+  });
+
+  await later();
+  const line = wrapper.find('.van-tabs__line');
+  expect(line.style.transform).toContain('translateX(150px)');
+
+  await wrapper.setData({ names: ['b', 'c'] });
+  await later();
+  expect(line.style.transform).toContain('translateX(50px)');
+
+  await wrapper.setData({ active: 'c' });
+  await later();
+  expect(line.style.transform).toContain('translateX(150px)');
+
+  await wrapper.setData({ active: 'd', names: ['d', 'e'] });
+  await later();
+  expect(line.style.transform).toContain('translateX(50px)');
+
+  rs.unstubAllEnvs();
+});

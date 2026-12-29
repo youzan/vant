@@ -18,7 +18,6 @@ export type TabsProvide = {
   scrollable: ComputedRef<boolean>;
   onRendered: (name: Numeric, title?: string) => void;
   currentName: ComputedRef<Numeric | undefined>;
-  setTitleRefs: (index: number) => (el: unknown) => void;
   scrollIntoView: (immediate?: boolean) => void;
 };
 

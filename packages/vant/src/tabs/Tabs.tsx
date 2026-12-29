@@ -45,7 +45,6 @@ import {
 } from '@vant/use';
 import { useId } from '../composables/use-id';
 import { route, RouteProps } from '../composables/use-route';
-import { useRefs } from '../composables/use-refs';
 import { useExpose } from '../composables/use-expose';
 import { onPopupReopen } from '../composables/on-popup-reopen';
 import { useVisibilityChange } from '../composables/use-visibility-change';
@@ -108,7 +107,6 @@ export default defineComponent({
 
     const id = useId();
     const scroller = useScrollParent(root);
-    const [titleRefs, setTitleRefs] = useRefs<ComponentInstance>();
     const { children, linkChildren } = useChildren(TABS_KEY);
 
     const state = reactive({
@@ -151,16 +149,18 @@ export default defineComponent({
       return 0;
     });
 
+    const getActiveTitle = (): HTMLElement | undefined =>
+      children[state.currentIndex]?.titleRef.value?.$el;
+
     // scroll active tab into view
     const scrollIntoView = (immediate?: boolean) => {
       const nav = navRef.value;
-      const titles = titleRefs.value;
+      const title = getActiveTitle();
 
-      if (!scrollable.value || !nav || !titles || !titles[state.currentIndex]) {
+      if (!scrollable.value || !nav || !title) {
         return;
       }
 
-      const title = titles[state.currentIndex].$el;
       const to = title.offsetLeft - (nav.offsetWidth - title.offsetWidth) / 2;
 
       if (cancelScrollLeftToRaf) cancelScrollLeftToRaf();
@@ -176,18 +176,12 @@ export default defineComponent({
       const shouldAnimate = state.inited;
 
       nextTick(() => {
-        const titles = titleRefs.value;
+        const title = getActiveTitle();
 
-        if (
-          !titles ||
-          !titles[state.currentIndex] ||
-          props.type !== 'line' ||
-          isHidden(root.value!)
-        ) {
+        if (!title || props.type !== 'line' || isHidden(root.value!)) {
           return;
         }
 
-        const title = titles[state.currentIndex].$el;
         const { lineWidth, lineHeight } = props;
         const left = title.offsetLeft + title.offsetWidth / 2;
 
@@ -473,7 +467,6 @@ export default defineComponent({
       scrollable,
       onRendered,
       currentName,
-      setTitleRefs,
       scrollIntoView,
     });
 
