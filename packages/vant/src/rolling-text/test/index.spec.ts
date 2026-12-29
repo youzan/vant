@@ -15,6 +15,42 @@ test('should render comp', () => {
   expect(wrapper.html()).toMatchSnapshot();
 });
 
+test('should remove padding only after the last digit stops and restore it on reset', async () => {
+  const wrapper = mount<RollingTextInstance>(RollingText, {
+    props: { startNum: 1000, targetNum: 50, autoStart: false },
+    attachTo: document.body,
+  });
+  const visibleItems = () =>
+    wrapper.findAll(itemWrapperClass).filter((item) => item.isVisible());
+
+  wrapper.vm.start();
+  await later();
+  await visibleItems()[0].trigger('animationend');
+  expect(visibleItems()).toHaveLength(4);
+
+  await visibleItems()[3].trigger('animationend');
+  expect(visibleItems().map((item) => item.text()[0])).toEqual(['5', '0']);
+
+  wrapper.vm.reset();
+  await later();
+  expect(visibleItems()).toHaveLength(4);
+  wrapper.unmount();
+});
+
+test('should keep one zero when rolling to zero in reverse stop order', async () => {
+  const wrapper = mount(RollingText, {
+    props: { startNum: 123, targetNum: 0, stopOrder: 'rtl' },
+    attachTo: document.body,
+  });
+  const items = wrapper.findAll(itemWrapperClass);
+
+  await items[2].trigger('animationend');
+  expect(items[0].isVisible()).toBe(true);
+  await items[0].trigger('animationend');
+  expect(items.map((item) => item.isVisible())).toEqual([false, false, true]);
+  wrapper.unmount();
+});
+
 test('should start rolling when auto-start prop is true', async () => {
   const wrapper = mount(RollingText, {
     props: {
