@@ -103,6 +103,17 @@ export default defineComponent({
     };
 
     const rolling = ref(props.autoStart);
+    const finished = ref(false);
+    const padding = computed(() =>
+      isCustomType.value ? 0 : itemLength.value - String(props.targetNum).length,
+    );
+
+    const onItemFinish = (index: number) => {
+      const last = props.stopOrder === 'ltr' ? itemLength.value - 1 : 0;
+      if (padding.value > 0 && index === last) {
+        finished.value = true;
+      }
+    };
 
     const start = () => {
       rolling.value = true;
@@ -110,6 +121,7 @@ export default defineComponent({
 
     const reset = () => {
       rolling.value = false;
+      finished.value = false;
 
       if (props.autoStart) {
         raf(() => start());
@@ -134,6 +146,7 @@ export default defineComponent({
       <div class={bem()}>
         {targetNumArr.value.map((_, i) => (
           <RollingTextItem
+            v-show={!finished.value || i >= padding.value}
             figureArr={
               isCustomType.value ? getTextArrByIdx(i) : getFigureArr(i)
             }
@@ -142,6 +155,7 @@ export default defineComponent({
             isStart={rolling.value}
             height={props.height}
             delay={getDelay(i, itemLength.value)}
+            onFinish={() => onItemFinish(i)}
           />
         ))}
       </div>

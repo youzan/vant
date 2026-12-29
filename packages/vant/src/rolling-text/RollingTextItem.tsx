@@ -28,7 +28,9 @@ export default defineComponent({
 
   props,
 
-  setup(props) {
+  emits: ['finish'],
+
+  setup(props, { emit }) {
     const newFigureArr = computed(() =>
       props.direction === 'down'
         ? props.figureArr.slice().reverse()
@@ -50,7 +52,10 @@ export default defineComponent({
 
     return () => (
       <div class={bem([props.direction])} style={rootStyle.value}>
-        <div class={bem('box', { animate: props.isStart })}>
+        <div
+          class={bem('box', { animate: props.isStart })}
+          onAnimationend={() => emit('finish')}
+        >
           {Array.isArray(newFigureArr.value) &&
             newFigureArr.value.map((figure) => (
               <div class={bem('item')} style={itemStyle.value}>
