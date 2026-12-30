@@ -340,6 +340,8 @@ export default defineComponent({
         if (
           trigger === 'onBlur' &&
           value !== '' &&
+          // skip unfinished numbers, such as "-" or "."
+          !Number.isNaN(+value) &&
           (props.min !== undefined || props.max !== undefined)
         ) {
           const adjustedValue = clamp(
