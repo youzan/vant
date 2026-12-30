@@ -2,7 +2,7 @@ export default {
   name: 'Nome',
   tel: 'Fone',
   save: 'Salvar',
-  clear: 'Claro',
+  clear: 'Limpar',
   undo: 'Desfazer',
   cancel: 'Cancelar',
   confirm: 'Confirmar',
@@ -35,17 +35,19 @@ export default {
     label: 'Total:',
   },
   vanCoupon: {
-    unlimited: 'Ilimitado',
-    discount: (discount: number) => `${discount * 10}% de desconto`,
+    unlimited: 'Sem valor mínimo',
+    discount: (discount: number) =>
+      `${Math.round(100 - discount * 10)}% de desconto`,
     condition: (condition: number) => `Pelo menos ${condition}`,
   },
   vanCouponCell: {
     title: 'Cupom',
-    count: (count: number) => `Você possui ${count} cupom(ns)`,
+    count: (count: number) =>
+      `Você possui ${count} ${count === 1 ? 'cupom' : 'cupons'}`,
   },
   vanCouponList: {
     exchange: 'Usar',
-    close: 'Fechar',
+    close: 'Não usar cupom',
     enable: 'Disponível',
     disabled: 'Indisponível',
     placeholder: 'Código do cupom',
