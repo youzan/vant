@@ -1,7 +1,10 @@
 import {
   ref,
   computed,
+  onMounted,
   defineComponent,
+  type VNode,
+  type Slots,
   type InjectionKey,
   type CSSProperties,
   type ExtractPropTypes,
@@ -17,7 +20,6 @@ import {
   makeNumericProp,
   createNamespace,
   HAPTICS_FEEDBACK,
-  type ComponentInstance,
 } from '../utils';
 
 // Composables
@@ -26,12 +28,17 @@ import { useExpose } from '../composables/use-expose';
 import {
   useRect,
   useChildren,
+  flattenVNodes,
   useClickAway,
   useScrollParent,
   useEventListener,
 } from '@vant/use';
 
 // Types
+import type {
+  DropdownItemInstance,
+  DropdownItemOption,
+} from '../dropdown-item';
 import type { DropdownMenuProvide, DropdownMenuDirection } from './types';
 
 const [name, bem] = createNamespace('dropdown-menu');
@@ -52,6 +59,43 @@ export type DropdownMenuProps = ExtractPropTypes<typeof dropdownMenuProps>;
 
 export const DROPDOWN_KEY: InjectionKey<DropdownMenuProvide> = Symbol(name);
 
+export function getDropdownTitle(
+  title: string | undefined,
+  options: DropdownItemOption[] = [],
+  modelValue?: unknown,
+) {
+  if (title) {
+    return title;
+  }
+  return options.find((option) => option.value === modelValue)?.text ?? '';
+}
+
+function getInitialItems(nodes: VNode[]) {
+  return flattenVNodes(nodes)
+    .filter(
+      ({ type }) =>
+        typeof type === 'object' &&
+        'name' in type &&
+        type.name === 'van-dropdown-item',
+    )
+    .map(({ props, children }) => {
+      const title = (children as Slots | null)?.title;
+      return {
+        disabled: props?.disabled === '' || !!props?.disabled,
+        titleClass: props?.titleClass ?? props?.['title-class'],
+        state: { showPopup: false },
+        renderTitle: () =>
+          typeof title === 'function'
+            ? title()
+            : getDropdownTitle(
+                props?.title,
+                props?.options,
+                props?.modelValue ?? props?.['model-value'],
+              ),
+      };
+    });
+}
+
 export default defineComponent({
   name,
 
@@ -63,15 +107,24 @@ export default defineComponent({
     const barRef = ref<HTMLElement>();
     const offset = ref(0);
 
-    const { children, linkChildren } = useChildren(DROPDOWN_KEY);
+    const { children, linkChildren } = useChildren<
+      DropdownItemInstance,
+      DropdownMenuProvide
+    >(DROPDOWN_KEY);
     const scrollParent = useScrollParent(root);
+
+    onMounted(() => {
+      // Hydration can retain IDs from a different server-side counter.
+      Array.from(barRef.value?.children || []).forEach((el, index) => {
+        const titleId = `${id}-${index}`;
+        if (el.id !== titleId) {
+          el.id = titleId;
+        }
+      });
+    });
 
     const opened = computed(() =>
       children.some((item) => item.state.showWrapper),
-    );
-
-    const scrollable = computed(
-      () => props.swipeThreshold && children.length > +props.swipeThreshold,
     );
 
     const barStyle = computed<CSSProperties | undefined>(() => {
@@ -121,7 +174,14 @@ export default defineComponent({
       });
     };
 
-    const renderTitle = (item: ComponentInstance, index: number) => {
+    const renderTitle = (
+      item: Pick<
+        DropdownItemInstance,
+        'disabled' | 'titleClass' | 'renderTitle'
+      > & { state: { showPopup: boolean } },
+      index: number,
+      scrollable: boolean,
+    ) => {
       const { showPopup } = item.state;
       const { disabled, titleClass } = item;
 
@@ -132,7 +192,7 @@ export default defineComponent({
           tabindex={disabled ? undefined : 0}
           data-allow-mismatch="attribute"
           class={[
-            bem('item', { disabled, grow: scrollable.value }),
+            bem('item', { disabled, grow: scrollable }),
             { [HAPTICS_FEEDBACK]: !disabled },
           ]}
           onClick={() => {
@@ -165,20 +225,25 @@ export default defineComponent({
       passive: true,
     });
 
-    return () => (
-      <div ref={root} class={bem()}>
-        <div
-          ref={barRef}
-          style={barStyle.value}
-          class={bem('bar', {
-            opened: opened.value,
-            scrollable: scrollable.value,
-          })}
-        >
-          {children.map(renderTitle)}
+    return () => {
+      const nodes = slots.default?.();
+      // Child instances register after the first render, which is the only SSR pass.
+      const items = children.length ? children : getInitialItems(nodes || []);
+      const scrollable =
+        !!props.swipeThreshold && items.length > +props.swipeThreshold;
+
+      return (
+        <div ref={root} class={bem()}>
+          <div
+            ref={barRef}
+            style={barStyle.value}
+            class={bem('bar', { opened: opened.value, scrollable })}
+          >
+            {items.map((item, index) => renderTitle(item, index, scrollable))}
+          </div>
+          {nodes}
         </div>
-        {slots.default?.()}
-      </div>
-    );
+      );
+    };
   },
 });

@@ -10,6 +10,38 @@ exports[`should render demo and match snapshot 1`] = `
       class="van-dropdown-menu__bar"
     >
       <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
     </div>
     <!--[-->
     <div
@@ -34,6 +66,38 @@ exports[`should render demo and match snapshot 1`] = `
       class="van-dropdown-menu__bar"
     >
       <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Title
+          </div>
+        </span>
+      </div>
     </div>
     <!--[-->
     <div
@@ -58,8 +122,162 @@ exports[`should render demo and match snapshot 1`] = `
       class="van-dropdown-menu__bar"
     >
       <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
     </div>
     <!--[-->
+    <div
+      style="top:0px;display:none;"
+      class="van-dropdown-item van-dropdown-item--down"
+    >
+      <!--[-->
+    </div>
+    <div
+      style="top:0px;display:none;"
+      class="van-dropdown-item van-dropdown-item--down"
+    >
+      <!--[-->
+    </div>
+  </div>
+</div>
+<div>
+  <!--[-->
+  <div class="van-dropdown-menu">
+    <div
+      style
+      class="van-dropdown-menu__bar van-dropdown-menu__bar--scrollable"
+    >
+      <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--grow van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--grow van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-2"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--grow van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-3"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--grow van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-4"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--grow van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
+    </div>
+    <!--[-->
+    <div
+      style="top:0px;display:none;"
+      class="van-dropdown-item van-dropdown-item--down"
+    >
+      <!--[-->
+    </div>
+    <div
+      style="top:0px;display:none;"
+      class="van-dropdown-item van-dropdown-item--down"
+    >
+      <!--[-->
+    </div>
+    <div
+      style="top:0px;display:none;"
+      class="van-dropdown-item van-dropdown-item--down"
+    >
+      <!--[-->
+    </div>
     <div
       style="top:0px;display:none;"
       class="van-dropdown-item van-dropdown-item--down"
@@ -82,48 +300,38 @@ exports[`should render demo and match snapshot 1`] = `
       class="van-dropdown-menu__bar"
     >
       <!--[-->
-    </div>
-    <!--[-->
-    <div
-      style="top:0px;display:none;"
-      class="van-dropdown-item van-dropdown-item--down"
-    >
-      <!--[-->
-    </div>
-    <div
-      style="top:0px;display:none;"
-      class="van-dropdown-item van-dropdown-item--down"
-    >
-      <!--[-->
-    </div>
-    <div
-      style="top:0px;display:none;"
-      class="van-dropdown-item van-dropdown-item--down"
-    >
-      <!--[-->
-    </div>
-    <div
-      style="top:0px;display:none;"
-      class="van-dropdown-item van-dropdown-item--down"
-    >
-      <!--[-->
-    </div>
-    <div
-      style="top:0px;display:none;"
-      class="van-dropdown-item van-dropdown-item--down"
-    >
-      <!--[-->
-    </div>
-  </div>
-</div>
-<div>
-  <!--[-->
-  <div class="van-dropdown-menu">
-    <div
-      style
-      class="van-dropdown-menu__bar"
-    >
-      <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title van-dropdown-menu__title--down"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        tabindex="0"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-haptics-feedback"
+      >
+        <span
+          class="van-dropdown-menu__title van-dropdown-menu__title--down"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
     </div>
     <!--[-->
     <div
@@ -148,6 +356,36 @@ exports[`should render demo and match snapshot 1`] = `
       class="van-dropdown-menu__bar"
     >
       <!--[-->
+      <div
+        id="van-dropdown-menu-0"
+        role="button"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--disabled"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option1
+          </div>
+        </span>
+      </div>
+      <div
+        id="van-dropdown-menu-1"
+        role="button"
+        data-allow-mismatch="attribute"
+        class="van-dropdown-menu__item van-dropdown-menu__item--disabled"
+      >
+        <span
+          class="van-dropdown-menu__title"
+          style="color:;"
+        >
+          <div class="van-ellipsis">
+            Option A
+          </div>
+        </span>
+      </div>
     </div>
     <!--[-->
     <div

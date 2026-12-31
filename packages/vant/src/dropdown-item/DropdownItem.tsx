@@ -1,6 +1,7 @@
 import {
   reactive,
   Teleport,
+  onMounted,
   defineComponent,
   ref,
   type PropType,
@@ -18,7 +19,7 @@ import {
   makeArrayProp,
   getContainingBlock,
 } from '../utils';
-import { DROPDOWN_KEY } from '../dropdown-menu/DropdownMenu';
+import { DROPDOWN_KEY, getDropdownTitle } from '../dropdown-menu/DropdownMenu';
 
 // Composables
 import { useParent, useRect } from '@vant/use';
@@ -74,6 +75,12 @@ export default defineComponent({
       return;
     }
 
+    // Eager popups must also reference the client title ID after hydration.
+    const mounted = ref(false);
+    onMounted(() => {
+      mounted.value = true;
+    });
+
     const getEmitter = (name: 'open' | 'close' | 'opened') => () => emit(name);
     const onOpen = getEmitter('open');
     const onClose = getEmitter('close');
@@ -113,15 +120,7 @@ export default defineComponent({
         return slots.title();
       }
 
-      if (props.title) {
-        return props.title;
-      }
-
-      const match = props.options.find(
-        (option) => option.value === props.modelValue,
-      );
-
-      return match ? match.text : '';
+      return getDropdownTitle(props.title, props.options, props.modelValue);
     };
 
     const renderOption = (option: DropdownItemOption) => {
@@ -218,7 +217,11 @@ export default defineComponent({
             duration={state.transition ? duration : 0}
             lazyRender={props.lazyRender}
             overlayStyle={{ position: 'absolute' }}
-            aria-labelledby={`${parent.id}-${index.value}`}
+            aria-labelledby={
+              props.lazyRender || mounted.value
+                ? `${parent.id}-${index.value}`
+                : undefined
+            }
             data-allow-mismatch="attribute"
             closeOnClickOverlay={closeOnClickOverlay}
             onOpen={onOpen}
