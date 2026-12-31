@@ -1,4 +1,6 @@
-import { nextTick, reactive, ref } from 'vue';
+import { createSSRApp, nextTick, reactive, ref } from 'vue';
+import { renderToString } from 'vue/server-renderer';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import { mount, later, mockGetBoundingClientRect } from '../../../test';
 import { BORDER_TOP_BOTTOM } from '../../utils/constant';
 import { Tabbar } from '..';
@@ -69,6 +71,79 @@ test('should match active tab by route path in route mode', async () => {
 
   await items[3].trigger('click');
   expect(items[3].classes()).not.toContain(activeClass);
+});
+
+function createNestedRouter() {
+  return createRouter({
+    history: createMemoryHistory(),
+    routes: [
+      {
+        path: '/',
+        name: 'root',
+        children: [
+          { path: '', name: 'home', component: {} },
+          { path: 'my', name: 'profile', component: {} },
+          { path: 'about', component: {} },
+        ],
+      },
+    ],
+  });
+}
+
+test('should prefer the deepest matching tab and allow returning to its parent', async () => {
+  const router = createNestedRouter();
+  await router.push('/');
+
+  const wrapper = mount(
+    {
+      render: () => (
+        <Tabbar route>
+          <TabbarItem replace to="/">
+            Home
+          </TabbarItem>
+          <TabbarItem replace to="/my">
+            Profile
+          </TabbarItem>
+        </Tabbar>
+      ),
+    },
+    { global: { plugins: [router] } },
+  );
+
+  const [home, profile] = wrapper.findAll('.van-tabbar-item');
+  await profile.trigger('click');
+  await later();
+  expect(profile.classes()).toContain(activeClass);
+  expect(home.classes()).not.toContain(activeClass);
+
+  await home.trigger('click');
+  await later();
+  expect(router.currentRoute.value.path).toBe('/');
+  expect(home.classes()).toContain(activeClass);
+  expect(profile.classes()).not.toContain(activeClass);
+
+  await router.push('/about');
+  expect(home.classes()).toContain(activeClass);
+  expect(profile.classes()).not.toContain(activeClass);
+});
+
+test('should only highlight the nested route on the first server render', async () => {
+  const router = createNestedRouter();
+  await router.push('/my');
+  const app = createSSRApp({
+    render: () => (
+      <Tabbar route>
+        <TabbarItem to={{ name: 'root' }}>Home</TabbarItem>
+        <TabbarItem to={{ name: 'profile' }}>Profile</TabbarItem>
+      </Tabbar>
+    ),
+  });
+  app.use(router);
+  const container = document.createElement('div');
+  container.innerHTML = await renderToString(app);
+  const active = container.querySelectorAll('[aria-selected="true"]');
+  expect(active).toHaveLength(1);
+  expect(active[0].textContent).toBe('Profile');
 });
 
 test('should allow to use before-change prop in route mode', async () => {
