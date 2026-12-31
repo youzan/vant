@@ -1,13 +1,12 @@
 import {
   computed,
   defineComponent,
-  getCurrentInstance,
   type PropType,
   type ExtractPropTypes,
 } from 'vue';
 
 // Utils
-import { createNamespace, extend, isObject, numericProp } from '../utils';
+import { createNamespace, extend, numericProp } from '../utils';
 import { TABBAR_KEY } from '../tabbar/Tabbar';
 
 // Composables
@@ -40,7 +39,6 @@ export default defineComponent({
 
   setup(props, { emit, slots }) {
     const route = useRoute();
-    const vm = getCurrentInstance()!.proxy!;
     const { parent, index } = useParent(TABBAR_KEY);
 
     if (!parent) {
@@ -52,22 +50,11 @@ export default defineComponent({
       return;
     }
 
-    const active = computed(() => {
-      const { route, modelValue } = parent.props;
-
-      if (route && '$route' in vm) {
-        const { $route } = vm;
-        const { to } = props;
-        const config = isObject(to) ? to : { path: to };
-        return $route.matched.some((val) => {
-          const pathMatched = 'path' in config && config.path === val.path;
-          const nameMatched = 'name' in config && config.name === val.name;
-          return pathMatched || nameMatched;
-        });
-      }
-
-      return (props.name ?? index.value) === modelValue;
-    });
+    const active = computed(
+      () =>
+        parent.isRouteActive(props.to) ??
+        (props.name ?? index.value) === parent.props.modelValue,
+    );
 
     const onClick = (event: MouseEvent) => {
       if (!active.value) {
