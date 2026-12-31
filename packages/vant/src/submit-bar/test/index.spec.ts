@@ -60,6 +60,17 @@ test('should render decimal length correctly when using decimal-length prop', as
   expect(wrapper.find('.van-submit-bar__price').html()).toMatchSnapshot();
 });
 
+test('should not render decimal part when decimal-length prop is "0"', () => {
+  const wrapper = mount(SubmitBar, {
+    props: {
+      price: 1050,
+      decimalLength: '0',
+    },
+  });
+
+  expect(wrapper.find('.van-submit-bar__price').text()).toEqual('¥11');
+});
+
 test('should render suffix-label correctly', () => {
   const wrapper = mount(SubmitBar, {
     props: {
