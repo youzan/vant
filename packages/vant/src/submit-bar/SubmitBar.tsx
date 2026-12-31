@@ -57,7 +57,7 @@ export default defineComponent({
 
       if (typeof price === 'number') {
         const pricePair = (price / 100).toFixed(+decimalLength).split('.');
-        const decimal = decimalLength ? `.${pricePair[1]}` : '';
+        const decimal = pricePair[1] ? `.${pricePair[1]}` : '';
 
         return (
           <div class={bem('text')} style={{ textAlign }}>
