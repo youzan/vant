@@ -43,7 +43,7 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "@vitejs/plugin-vue-jsx": "^4.2.0",
     "@vue/babel-plugin-jsx": "^2.0.1",
-    "autoprefixer": "^10.6.1",
+    "autoprefixer": "^10.7.1",
     "commander": "^15.1.0",
     "enquirer": "2.4.1",
     "esbuild": "^0.28.2",
